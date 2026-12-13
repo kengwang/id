@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-20T13:25:08.172050+00:00",
+  "title": "Design System: Kengwang identity archive",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Cool Gray Ground",
+        "tonalRamp": [
+          "oklch(15% 0.0035 219.53)",
+          "oklch(26% 0.0035 219.53)",
+          "oklch(38% 0.0035 219.53)",
+          "oklch(49% 0.0035 219.53)",
+          "oklch(61% 0.0035 219.53)",
+          "oklch(72% 0.0035 219.53)",
+          "oklch(84% 0.0035 219.53)",
+          "oklch(95% 0.0035 219.53)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Folio White",
+        "tonalRamp": [
+          "oklch(15% 0.0021 197.12)",
+          "oklch(26% 0.0021 197.12)",
+          "oklch(38% 0.0021 197.12)",
+          "oklch(49% 0.0021 197.12)",
+          "oklch(61% 0.0021 197.12)",
+          "oklch(72% 0.0021 197.12)",
+          "oklch(84% 0.0021 197.12)",
+          "oklch(95% 0.0021 197.12)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Inset Gray",
+        "tonalRamp": [
+          "oklch(15% 0.0085 225.08)",
+          "oklch(26% 0.0085 225.08)",
+          "oklch(38% 0.0085 225.08)",
+          "oklch(49% 0.0085 225.08)",
+          "oklch(61% 0.0085 225.08)",
+          "oklch(72% 0.0085 225.08)",
+          "oklch(84% 0.0085 225.08)",
+          "oklch(95% 0.0085 225.08)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0310 232.47)",
+          "oklch(26% 0.0310 232.47)",
+          "oklch(38% 0.0310 232.47)",
+          "oklch(49% 0.0310 232.47)",
+          "oklch(61% 0.0310 232.47)",
+          "oklch(72% 0.0310 232.47)",
+          "oklch(84% 0.0310 232.47)",
+          "oklch(95% 0.0310 232.47)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate Text",
+        "tonalRamp": [
+          "oklch(15% 0.0289 229.67)",
+          "oklch(26% 0.0289 229.67)",
+          "oklch(38% 0.0289 229.67)",
+          "oklch(49% 0.0289 229.67)",
+          "oklch(61% 0.0289 229.67)",
+          "oklch(72% 0.0289 229.67)",
+          "oklch(84% 0.0289 229.67)",
+          "oklch(95% 0.0289 229.67)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0766 205.81)",
+          "oklch(26% 0.0766 205.81)",
+          "oklch(38% 0.0766 205.81)",
+          "oklch(49% 0.0766 205.81)",
+          "oklch(61% 0.0766 205.81)",
+          "oklch(72% 0.0766 205.81)",
+          "oklch(84% 0.0766 205.81)",
+          "oklch(95% 0.0766 205.81)"
+        ]
+      },
+      "accent-contrast": {
+        "role": "primary",
+        "displayName": "Action Contrast",
+        "tonalRamp": [
+          "oklch(15% 0.0021 197.12)",
+          "oklch(26% 0.0021 197.12)",
+          "oklch(38% 0.0021 197.12)",
+          "oklch(49% 0.0021 197.12)",
+          "oklch(61% 0.0021 197.12)",
+          "oklch(72% 0.0021 197.12)",
+          "oklch(84% 0.0021 197.12)",
+          "oklch(95% 0.0021 197.12)"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0151 207.11)",
+          "oklch(26% 0.0151 207.11)",
+          "oklch(38% 0.0151 207.11)",
+          "oklch(49% 0.0151 207.11)",
+          "oklch(61% 0.0151 207.11)",
+          "oklch(72% 0.0151 207.11)",
+          "oklch(84% 0.0151 207.11)",
+          "oklch(95% 0.0151 207.11)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Folio Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0141 219.64)",
+          "oklch(26% 0.0141 219.64)",
+          "oklch(38% 0.0141 219.64)",
+          "oklch(49% 0.0141 219.64)",
+          "oklch(61% 0.0141 219.64)",
+          "oklch(72% 0.0141 219.64)",
+          "oklch(84% 0.0141 219.64)",
+          "oklch(95% 0.0141 219.64)"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark Cool Gray Ground",
+        "tonalRamp": [
+          "oklch(15% 0.0185 234.99)",
+          "oklch(26% 0.0185 234.99)",
+          "oklch(38% 0.0185 234.99)",
+          "oklch(49% 0.0185 234.99)",
+          "oklch(61% 0.0185 234.99)",
+          "oklch(72% 0.0185 234.99)",
+          "oklch(84% 0.0185 234.99)",
+          "oklch(95% 0.0185 234.99)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Folio White",
+        "tonalRamp": [
+          "oklch(15% 0.0231 230.34)",
+          "oklch(26% 0.0231 230.34)",
+          "oklch(38% 0.0231 230.34)",
+          "oklch(49% 0.0231 230.34)",
+          "oklch(61% 0.0231 230.34)",
+          "oklch(72% 0.0231 230.34)",
+          "oklch(84% 0.0231 230.34)",
+          "oklch(95% 0.0231 230.34)"
+        ]
+      },
+      "dark-surface-2": {
+        "role": "neutral",
+        "displayName": "Dark Inset Gray",
+        "tonalRamp": [
+          "oklch(15% 0.0284 230.46)",
+          "oklch(26% 0.0284 230.46)",
+          "oklch(38% 0.0284 230.46)",
+          "oklch(49% 0.0284 230.46)",
+          "oklch(61% 0.0284 230.46)",
+          "oklch(72% 0.0284 230.46)",
+          "oklch(84% 0.0284 230.46)",
+          "oklch(95% 0.0284 230.46)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Blue-Black Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0090 214.34)",
+          "oklch(26% 0.0090 214.34)",
+          "oklch(38% 0.0090 214.34)",
+          "oklch(49% 0.0090 214.34)",
+          "oklch(61% 0.0090 214.34)",
+          "oklch(72% 0.0090 214.34)",
+          "oklch(84% 0.0090 214.34)",
+          "oklch(95% 0.0090 214.34)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Slate Text",
+        "tonalRamp": [
+          "oklch(15% 0.0246 227.83)",
+          "oklch(26% 0.0246 227.83)",
+          "oklch(38% 0.0246 227.83)",
+          "oklch(49% 0.0246 227.83)",
+          "oklch(61% 0.0246 227.83)",
+          "oklch(72% 0.0246 227.83)",
+          "oklch(84% 0.0246 227.83)",
+          "oklch(95% 0.0246 227.83)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Dark Deep Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0893 203.73)",
+          "oklch(26% 0.0893 203.73)",
+          "oklch(38% 0.0893 203.73)",
+          "oklch(49% 0.0893 203.73)",
+          "oklch(61% 0.0893 203.73)",
+          "oklch(72% 0.0893 203.73)",
+          "oklch(84% 0.0893 203.73)",
+          "oklch(95% 0.0893 203.73)"
+        ]
+      },
+      "dark-accent-contrast": {
+        "role": "primary",
+        "displayName": "Dark Action Contrast",
+        "tonalRamp": [
+          "oklch(15% 0.0301 217.39)",
+          "oklch(26% 0.0301 217.39)",
+          "oklch(38% 0.0301 217.39)",
+          "oklch(49% 0.0301 217.39)",
+          "oklch(61% 0.0301 217.39)",
+          "oklch(72% 0.0301 217.39)",
+          "oklch(84% 0.0301 217.39)",
+          "oklch(95% 0.0301 217.39)"
+        ]
+      },
+      "dark-accent-wash": {
+        "role": "primary",
+        "displayName": "Dark Teal Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0323 218.35)",
+          "oklch(26% 0.0323 218.35)",
+          "oklch(38% 0.0323 218.35)",
+          "oklch(49% 0.0323 218.35)",
+          "oklch(61% 0.0323 218.35)",
+          "oklch(72% 0.0323 218.35)",
+          "oklch(84% 0.0323 218.35)",
+          "oklch(95% 0.0323 218.35)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Folio Divider",
+        "tonalRamp": [
+          "oklch(15% 0.0338 229.15)",
+          "oklch(26% 0.0338 229.15)",
+          "oklch(38% 0.0338 229.15)",
+          "oklch(49% 0.0338 229.15)",
+          "oklch(61% 0.0338 229.15)",
+          "oklch(72% 0.0338 229.15)",
+          "oklch(84% 0.0338 229.15)",
+          "oklch(95% 0.0338 229.15)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Identity name",
+        "purpose": "Large Latin identity name with an accent period."
+      },
+      "headline": {
+        "displayName": "Directory title",
+        "purpose": "Route-level Chinese headings."
+      },
+      "section": {
+        "displayName": "Section heading",
+        "purpose": "Main home sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base reading text with Chinese system fallbacks."
+      },
+      "button": {
+        "displayName": "Action",
+        "purpose": "Compact direct action labels."
+      },
+      "fingerprint": {
+        "displayName": "Fingerprint",
+        "purpose": "Selectable, wrapped technical identity material."
+      }
+    },
+    "shadows": [
+      {
+        "name": "folio-light",
+        "value": "0 22px 50px -22px #294e6240",
+        "purpose": "Light-theme identity sheets and home key specimen."
+      },
+      {
+        "name": "folio-dark",
+        "value": "0 22px 50px -22px #050f17a0",
+        "purpose": "Dark-theme equivalent of the floating folio."
+      },
+      {
+        "name": "primary-hover",
+        "value": "0 8px 16px -9px var(--accent)",
+        "purpose": "Primary action hover response."
+      },
+      {
+        "name": "screenshot",
+        "value": "drop-shadow(0 15px 18px #13323c26)",
+        "purpose": "Home project screenshot lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "expressive-ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Folio entrance, action movement and screenshot selection."
+      },
+      {
+        "name": "control-state",
+        "value": ".2s",
+        "purpose": "Control colors and backgrounds."
+      },
+      {
+        "name": "control-movement",
+        "value": ".25s",
+        "purpose": "Button and link movement."
+      },
+      {
+        "name": "project-selection",
+        "value": ".42s",
+        "purpose": "Screenshot scale .97 to 1 and opacity .7 to 1."
+      },
+      {
+        "name": "folio-enter",
+        "value": "1s",
+        "purpose": "Once-per-entry identity folio arrival."
+      },
+      {
+        "name": "folio-pointer-spring",
+        "value": "stiffness:160; damping:24; rotation:7deg total range",
+        "purpose": "Mouse-only portrait tilt, disabled for reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disable animation and smooth scrolling, minimize transitions, remove hover transforms and pointer tilt."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "min-width:1440px"
+      },
+      {
+        "name": "intermediate",
+        "value": "max-width:1100px"
+      },
+      {
+        "name": "mobile",
+        "value": "max-width:767px"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width:375px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Filled teal route and download action.",
+      "html": "<div class=\"ds-demo\"><a class=\"ds-button ds-primary\" href=\"/projects/\">查看项目<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 21px;border:0;border-radius:8px;font:650 14px/1.4 var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .2s}.ds-button:hover{transform:translateY(-2px)}.ds-button:active{transform:scale(.98)}.ds-button:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}.ds-button:hover,.ds-button:active{transform:none}}.ds-primary{background:var(--accent,#1c6f78);color:var(--accent-contrast,#fafcfc)}.ds-primary:hover{box-shadow:0 8px 16px -9px var(--accent,#1c6f78)}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Quiet copy action",
+      "kind": "button",
+      "description": "Compact secondary action; runtime handles copying, success and failure.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-button ds-quiet\" type=\"button\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h4\"/></svg>复制指纹</button></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 21px;border:0;border-radius:8px;font:650 14px/1.4 var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .2s}.ds-button:hover{transform:translateY(-2px)}.ds-button:active{transform:scale(.98)}.ds-button:disabled{cursor:wait;opacity:.6}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}.ds-button:hover,.ds-button:active{transform:none}}.ds-quiet{background:var(--surface-2,#e6edf0);color:var(--ink,#172a34);min-height:38px;padding:9px 13px;font-size:12px;gap:7px}.ds-quiet:hover{background:var(--line,#ccd8dc)}",
+      "refersTo": "button-quiet"
+    },
+    {
+      "name": "Theme icon control",
+      "kind": "button",
+      "description": "Compact bordered theme switch; application cycles system, light and dark.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-icon\" type=\"button\" aria-label=\"主题：跟随系统\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4\"/></svg></button></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;background:transparent;color:inherit;border:1px solid var(--line,#ccd8dc);border-radius:8px;cursor:pointer;transition:background .2s,transform .2s}.ds-icon:hover{background:var(--surface-2,#e6edf0)}.ds-icon:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-icon{transition-duration:.01ms}}",
+      "refersTo": "icon-button"
+    },
+    {
+      "name": "Directory navigation",
+      "kind": "nav",
+      "description": "Visible route links with an active underline.",
+      "html": "<div class=\"ds-demo\"><nav class=\"ds-nav\" aria-label=\"主导航\"><a href=\"/projects/\">项目</a><a href=\"/keys/\" aria-current=\"page\">公钥</a><a href=\"/friends/\">友链</a></nav></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-nav{display:flex;gap:34px;align-items:center}.ds-nav a{position:relative;color:var(--muted,#536771);font-size:14px;padding:16px 0;text-decoration:none;transition:color .2s}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:var(--ink,#172a34)}.ds-nav a[aria-current=page]::after{content:\"\";position:absolute;bottom:5px;height:2px;left:0;right:0;background:var(--accent,#1c6f78)}@media(max-width:767px){.ds-nav{gap:20px}.ds-nav a{font-size:13px}}@media(prefers-reduced-motion:reduce){.ds-nav a{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Selected directory filter",
+      "kind": "chip",
+      "description": "Wrapping pressed-state pill filters.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-filters\" role=\"group\" aria-label=\"项目关系筛选\"><button aria-pressed=\"true\">全部</button><button aria-pressed=\"false\">我的项目</button><button aria-pressed=\"false\">参与贡献</button></div></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-filters{display:flex;flex-wrap:wrap;gap:5px}.ds-filters button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;min-height:38px;padding:8px 17px;font:inherit;font-size:13px;white-space:nowrap;background:transparent;color:var(--muted,#536771);cursor:pointer}.ds-filters button[aria-pressed=true]{background:var(--accent,#1c6f78);color:var(--accent-contrast,#fafcfc)}.ds-filters button[aria-pressed=false]:hover{background:var(--surface-2,#e6edf0)}@media(max-width:767px){.ds-filters{gap:3px}.ds-filters button{min-height:35px;font-size:12px;padding:7px 13px}}",
+      "refersTo": "filter-selected"
+    },
+    {
+      "name": "Directory search",
+      "kind": "input",
+      "description": "Theme-aware search field with an explicit accessible name.",
+      "html": "<div class=\"ds-demo\"><label class=\"ds-search\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" aria-label=\"搜索公钥名称、指纹或邮箱\" placeholder=\"搜索名称、指纹或邮箱\"></label></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-search{display:flex;align-items:center;gap:10px;min-height:42px;border-radius:8px;background:var(--surface,#fafcfc);padding:8px 13px;color:var(--muted,#536771);width:270px;max-width:100%}.ds-search:focus-within{outline:2px solid var(--accent,#1c6f78);outline-offset:2px}.ds-search input{background:transparent;border:none;outline:none;width:100%;min-width:0;font:inherit;font-size:13px;color:var(--ink,#172a34)}.ds-search input::placeholder{color:var(--muted,#536771);opacity:1}.ds-search input:focus-visible{outline:none}@media(max-width:767px){.ds-search{width:auto;min-height:43px}}",
+      "refersTo": "search-field"
+    },
+    {
+      "name": "Key status",
+      "kind": "chip",
+      "description": "Text-labelled active and historical key statuses.",
+      "html": "<div class=\"ds-demo\"><span class=\"ds-status\">使用中</span> <span class=\"ds-status ds-inactive\">已退役</span></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-status{display:inline-flex;padding:4px 11px;border-radius:999px;background:var(--accent-wash,#dfedef);color:var(--accent,#1c6f78);font-size:11px;white-space:nowrap}.ds-inactive{color:var(--muted,#536771);background:var(--surface-2,#e6edf0)}@media(max-width:767px){.ds-status{font-size:10px;padding:4px 9px}}",
+      "refersTo": "key-status"
+    },
+    {
+      "name": "Public key folio",
+      "kind": "card",
+      "description": "Flat record prioritizing the real public fingerprint.",
+      "html": "<div class=\"ds-demo\"><article class=\"ds-record\"><h2>Kengwang OpenPGP</h2><div class=\"ds-fingerprint\"><span>OpenPGP 指纹</span><code>74D0 0E59 16D4 6829 5114 CCDD 9ED4 CB8A 0CF4 2B18</code></div><a class=\"ds-raw\" href=\"/keys/openpgp/74d00e5916d468295114ccdd9ed4cb8a0cf42b18.asc\">打开原文 <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></article></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-record{background:var(--surface,#fafcfc);border-radius:16px;padding:32px;color:var(--ink,#172a34)}.ds-record h2{font-size:22px;line-height:1.22;font-weight:650;letter-spacing:-.035em;margin:5px 0 0}.ds-fingerprint{padding:24px 0;border-bottom:1px solid var(--line,#ccd8dc)}.ds-fingerprint span{display:block;font-size:12px;color:var(--muted,#536771);margin-bottom:10px}.ds-fingerprint code{display:block;font-family:var(--font-mono,\"JetBrains Mono Variable\",monospace);font-size:18px;line-height:1.9;overflow-wrap:anywhere;max-width:520px}.ds-raw{display:inline-flex;align-items:center;gap:9px;font-size:12px;text-decoration:none;color:inherit;margin-top:22px}.ds-raw:hover{color:var(--accent,#1c6f78)}@media(max-width:1100px){.ds-record{padding:26px}}@media(max-width:767px){.ds-record{padding:22px}.ds-record h2{font-size:18px}.ds-fingerprint{padding:20px 0}.ds-fingerprint code{font-size:15px}}@media(max-width:375px){.ds-record{padding:18px}}",
+      "refersTo": "key-record"
+    },
+    {
+      "name": "Key provenance disclosure",
+      "kind": "custom",
+      "description": "Native disclosure keeps provenance accessible without widget JavaScript.",
+      "html": "<div class=\"ds-demo\"><details class=\"ds-detail\"><summary>来源与文件校验<svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><div class=\"ds-sources\"><a href=\"https://github.com/kengwang.gpg\">公开来源 1 <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a><span>原文文件 SHA-256</span><code>ad53c19448ecb6a48f1f45c60103ddc231c5660bcd94c916c682d9ffad7a59bf</code></div></details></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-detail{border-top:1px solid var(--line,#ccd8dc)}.ds-detail summary{display:flex;align-items:center;justify-content:space-between;padding:17px 0;list-style:none;font-size:13px;cursor:pointer}.ds-detail summary::-webkit-details-marker{display:none}.ds-detail summary svg{transition:transform .25s}.ds-detail[open] summary svg{transform:rotate(180deg)}.ds-sources{padding-bottom:20px;display:flex;flex-wrap:wrap;gap:15px}.ds-sources a{display:inline-flex;align-items:center;gap:8px;color:var(--accent,#1c6f78);font-size:12px;text-decoration:none}.ds-sources a:hover{text-decoration:underline}.ds-sources span,.ds-sources code{width:100%;font-size:11px;color:var(--muted,#536771)}.ds-sources code{font-family:var(--font-mono,\"JetBrains Mono Variable\",monospace);overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){.ds-detail summary svg{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Project selection tabs",
+      "kind": "nav",
+      "description": "Compact selected project tabs on an inset showcase surface.",
+      "html": "<div class=\"ds-demo\"><div class=\"ds-showcase\"><div class=\"ds-tabs\" role=\"tablist\" aria-label=\"精选项目\"><button role=\"tab\" aria-selected=\"true\" tabindex=\"0\">HyPlayer</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">BiliDuang</button></div></div></div>",
+      "css": ".ds-demo{font-family:var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);color:var(--ink,#172a34);font-size:15px;line-height:1.7;}.ds-demo :focus-visible{outline:2px solid var(--accent,#1c6f78);outline-offset:5px;}.ds-showcase{background:var(--surface-2,#e6edf0);border-radius:16px;overflow:hidden;padding-bottom:16px}.ds-tabs{display:flex;gap:6px;padding:16px 20px 0}.ds-tabs button{display:flex;align-items:center;gap:9px;padding:11px 17px;border:0;border-radius:8px;background:transparent;color:var(--muted,#536771);font:650 14px/1.7 var(--font-sans,\"Manrope Variable\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif);transition:color .2s,background .2s;cursor:pointer}.ds-tabs button[aria-selected=true]{background:var(--surface,#fafcfc);color:var(--ink,#172a34)}.ds-tabs button:hover{color:var(--ink,#172a34)}@media(max-width:767px){.ds-tabs{padding:12px 12px 0}.ds-tabs button{font-size:13px;padding:9px 13px}}@media(prefers-reduced-motion:reduce){.ds-tabs button{transition-duration:.01ms}}",
+      "refersTo": "project-tab-selected"
+    }
+  ],
+  "narrative": {
+    "northStar": "Digital identity archive",
+    "overview": "Cool gray folios hold a real developer's identity, software and public keys. Deep teal marks actions and selected states; generous space and large, tightly spaced names make the archive feel deliberate without adding documentary ornament. The authentic Minecraft avatar and actual project screenshots supply its character.\n\nCompact controls and direct Chinese labels keep browsing practical. Motion opens the identity folio and responds to selection, pointer movement and copying. The same visual roles work in light and dark themes, with reduced motion preserving the content and controls.",
+    "keyCharacteristics": [
+      "Cool neutral surfaces with one teal accent family.",
+      "Manrope headings and Chinese system fallbacks; monospaced fingerprints.",
+      "Rounded folios beside restrained, divided directory rows.",
+      "Real identity and software imagery.",
+      "Direct labels, accessible controls and optional motion."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "Use the existing semantic CSS variables for surfaces, text, borders and actions so the complete composition changes theme together.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Material Rule",
+        "body": "Keep technical material selectable, monospaced and able to wrap; do not clip fingerprints or shrink them to fit a single line.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use semantic theme variables across surfaces and controls.",
+      "Do preserve the authentic avatar, actual project screenshots and useful factual descriptions.",
+      "Do keep direct Chinese labels, ordinary route links, visible keyboard focus and native disclosures.",
+      "Do wrap fingerprints and long technical values, keeping copy and raw-file actions close to the material.",
+      "Do keep the responsive single-column layout and honor reduced-motion preferences."
+    ],
+    "donts": [
+      "Don't add slogans, filler instructions, decorative eyebrows or redundant secondary labels.",
+      "Don't invent certification marks, archive numbers, terminal previews or project evidence.",
+      "Don't turn every directory row into a floating card or spread the folio shadow across ordinary records.",
+      "Don't make key retrieval or core navigation depend on animation or client-side controls."
+    ]
+  }
+}

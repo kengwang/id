@@ -1,0 +1,34 @@
+name: Check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - run: bun run check
+      - run: bun run generate
+      - run: bun run verify:static
+      - name: Verify subpath deployment
+        run: |
+          bun run generate
+          bun run verify:static
+        env:
+          NUXT_PUBLIC_SITE_URL: https://kengwang.github.io
+          NUXT_APP_BASE_URL: /id/

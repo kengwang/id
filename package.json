@@ -1,0 +1,40 @@
+{
+  "name": "kengwang-identity",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1",
+    "build": "bun run content:build && nuxt build",
+    "generate": "bun run content:build && nuxt generate",
+    "preview": "bun scripts/serve.ts",
+    "check": "nuxt typecheck && tsc --project tsconfig.scripts.json --noEmit",
+    "test": "bun test",
+    "keys:import": "bun scripts/import-keys.ts",
+    "keys:build": "bun scripts/build-keys.ts",
+    "content:build": "bun scripts/build-content.ts",
+    "sync:github": "bun scripts/sync-github.ts",
+    "postinstall": "nuxt prepare",
+    "verify:static": "bun scripts/verify-output.ts",
+    "assets:build": "bun scripts/prepare-images.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@phosphor-icons/vue": "2.2.1",
+    "@tailwindcss/vite": "4.3.5",
+    "motion-v": "2.13.0",
+    "nuxt": "4.6.4",
+    "openpgp": "6.3.2",
+    "sshpk": "1.18.0",
+    "tailwindcss": "4.3.5",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.6",
+    "@types/sshpk": "1.17.5",
+    "typescript": "5.9.3",
+    "vue-tsc": "3.3.14"
+  }
+}

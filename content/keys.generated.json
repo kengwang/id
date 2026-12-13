@@ -1,0 +1,83 @@
+[
+  {
+    "id": "kengwang",
+    "type": "ssh",
+    "label": "Kengwang SSH",
+    "purposes": [
+      "认证"
+    ],
+    "status": "active",
+    "sources": [],
+    "provenance": "本地 SSH 公钥，由本人提供",
+    "userIds": [],
+    "subkeys": [],
+    "fingerprint": "SHA256:EzVRUKalYYlWDmyy9tPuM/C+olQZaaiCaVSQCA25Aeo",
+    "fingerprintLabel": "SSH 指纹",
+    "algorithm": "ssh-ed25519",
+    "path": "keys/ssh/kengwang.pub",
+    "sha256": "1f6877f6777350703cda2dadb348597d2099fa7857c32917db10f7ed4863ba1f",
+    "authorizedKeysCommand": "(set -eu; ssh_key=$(curl -fsSL --connect-timeout 10 --max-time 30 'https://id.kengwang.com.cn/keys/ssh/kengwang.pub'); test -n \"$ssh_key\"; umask 077; mkdir -p \"$HOME/.ssh\"; chmod 700 \"$HOME/.ssh\"; touch \"$HOME/.ssh/authorized_keys\"; chmod 600 \"$HOME/.ssh/authorized_keys\"; grep -qxF \"$ssh_key\" \"$HOME/.ssh/authorized_keys\" || printf '\\n%s\\n' \"$ssh_key\" >> \"$HOME/.ssh/authorized_keys\")"
+  },
+  {
+    "id": "kengwang-agent",
+    "type": "ssh",
+    "label": "Kengwang Agent",
+    "purposes": [
+      "认证"
+    ],
+    "status": "active",
+    "sources": [],
+    "provenance": "本地 SSH 公钥，由本人提供",
+    "userIds": [],
+    "subkeys": [],
+    "fingerprint": "SHA256:Dz/M5rNITGztaiMPDNQ2NMUHKjc9uG+wX0m93FAbBAE",
+    "fingerprintLabel": "SSH 指纹",
+    "algorithm": "ssh-ed25519",
+    "path": "keys/ssh/kengwang-agent.pub",
+    "sha256": "a6b9341bfefb9a9e7218567e73d201ae1172ea00efb91b645d83f019eeff9d00",
+    "authorizedKeysCommand": "(set -eu; ssh_key=$(curl -fsSL --connect-timeout 10 --max-time 30 'https://id.kengwang.com.cn/keys/ssh/kengwang-agent.pub'); test -n \"$ssh_key\"; umask 077; mkdir -p \"$HOME/.ssh\"; chmod 700 \"$HOME/.ssh\"; touch \"$HOME/.ssh/authorized_keys\"; chmod 600 \"$HOME/.ssh/authorized_keys\"; grep -qxF \"$ssh_key\" \"$HOME/.ssh/authorized_keys\" || printf '\\n%s\\n' \"$ssh_key\" >> \"$HOME/.ssh/authorized_keys\")"
+  },
+  {
+    "id": "74d00e5916d468295114ccdd9ed4cb8a0cf42b18",
+    "type": "openpgp",
+    "label": "Kengwang OpenPGP",
+    "purposes": [
+      "签名",
+      "加密",
+      "身份关联"
+    ],
+    "status": "active",
+    "sources": [
+      "https://github.com/kengwang.gpg",
+      "https://github.com/kengwang/kengwang/blob/master/Kengwang_0x9ED4CB8A0CF42B18_public.asc"
+    ],
+    "userIds": [
+      "Kengwang <kengwang@kengwang.com.cn>",
+      "Kengwang <atkengwang@qq.com>",
+      "Kengwang <1136772134@qq.com>",
+      "Kengwang <yushiweijames1136772134@outlook.com>",
+      "Kengwang <yushiwei1136772134@163.com>",
+      "Kengwang <kengwang1136772134@gmail.com>",
+      "Kengwang <atkengwang@protonmail.com>",
+      "Kengwang <hi@kengwang.com.cn>",
+      "Kengwang <github@kengwang.com.cn>"
+    ],
+    "subkeys": [
+      {
+        "fingerprint": "BAF3906BDF33E45CD66A9F09B7E6F48D32ABFC97",
+        "algorithm": "eddsaLegacy / ed25519Legacy"
+      },
+      {
+        "fingerprint": "267BA21BA77AC89A5F34B0534D0ABF8A84D47F05",
+        "algorithm": "rsaEncryptSign 4096"
+      }
+    ],
+    "fingerprint": "74D00E5916D468295114CCDD9ED4CB8A0CF42B18",
+    "fingerprintLabel": "OpenPGP 指纹",
+    "algorithm": "rsaEncryptSign 4096",
+    "createdAt": "2021-02-18T09:44:08.000Z",
+    "expiresAt": "2030-01-01T04:00:00.000Z",
+    "path": "keys/openpgp/74d00e5916d468295114ccdd9ed4cb8a0cf42b18.asc",
+    "sha256": "ad53c19448ecb6a48f1f45c60103ddc231c5660bcd94c916c682d9ffad7a59bf"
+  }
+]
