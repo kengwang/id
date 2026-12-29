@@ -1,0 +1,52 @@
+name: Publish production site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '26 19 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: production-site
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      NUXT_APP_BASE_URL: /
+      NUXT_PUBLIC_SITE_URL: https://id.kengwang.com.cn
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: '1.4.2'
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - run: bun run check
+      - run: bun run sync:calendar
+      - run: bun run sync:github
+      - run: bun run generate
+      - run: bun run verify:static
+      - run: bun scripts/pack-site.ts
+      - name: Publish verified files from the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          tag="site-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh release create "$tag" --target "$GITHUB_SHA" --latest \
+            --title "Site ${GITHUB_SHA:0:8} · $GITHUB_RUN_NUMBER" \
+            --notes "Production build for https://id.kengwang.com.cn/ from $GITHUB_SHA" \
+            .output/release/manifest.json .output/release/site.pack
