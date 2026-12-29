@@ -1,50 +1,58 @@
 ---
-name: Kengwang identity archive
-description: Cool gray folios, deep teal and real developer artifacts.
+name: "Kengwang developer portfolio"
+description: "Kengwang’s software, public activity and keys on warm paper with charcoal type and red accents."
 colors:
-  bg: "#f2f5f6"
-  surface: "#fafcfc"
-  surface-2: "#e6edf0"
-  ink: "#172a34"
-  muted: "#536771"
-  accent: "#1c6f78"
-  accent-contrast: "#fafcfc"
-  accent-wash: "#dfedef"
-  line: "#ccd8dc"
-  dark-bg: "#141e24"
-  dark-surface: "#1a282f"
-  dark-surface-2: "#22343d"
-  dark-ink: "#e7eff1"
-  dark-muted: "#a7bac3"
-  dark-accent: "#6ac7d0"
-  dark-accent-contrast: "#142a30"
-  dark-accent-wash: "#20383f"
-  dark-line: "#354c57"
+  red: "#e43e28"
+  bg: "#f5f4f0"
+  surface: "#fffefa"
+  surface-2: "#eae9e4"
+  ink: "#161615"
+  muted: "#646460"
+  accent: "#bd301f"
+  accent-contrast: "#fffefa"
+  accent-wash: "#fae6df"
+  line: "#d6d5cf"
+  dark-red: "#ff5945"
+  dark-bg: "#101010"
+  dark-surface: "#1b1b1a"
+  dark-surface-2: "#272725"
+  dark-ink: "#f2f1ed"
+  dark-muted: "#b3b1ab"
+  dark-accent: "#ff6953"
+  dark-accent-contrast: "#191210"
+  dark-accent-wash: "#3c211e"
+  dark-line: "#373735"
 typography:
   display:
-    fontFamily: '"Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
-    fontSize: "clamp(60px, 7.6vw, 96px)"
-    fontWeight: 750
-    lineHeight: 1.1
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "clamp(64px, 7.48vw, 96px)"
+    fontWeight: 765
+    lineHeight: 1.08
     letterSpacing: "-.04em"
   headline:
-    fontFamily: '"Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "clamp(40px, 4.7vw, 62px)"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "-.035em"
   section:
-    fontFamily: '"Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
-    fontSize: "36px"
-    fontWeight: 600
-    lineHeight: 1.4
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "clamp(26px, 3vw, 40px)"
+    fontWeight: 660
+    lineHeight: 1.22
     letterSpacing: "-.035em"
+  title:
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontSize: "clamp(28px, 3.6vw, 54px)"
+    fontWeight: 690
+    lineHeight: 1.22
+    letterSpacing: "-.04em"
   body:
-    fontFamily: '"Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "15px"
     lineHeight: 1.7
   button:
-    fontFamily: '"Manrope Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
+    fontFamily: '"Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif'
     fontSize: "14px"
     fontWeight: 650
     lineHeight: 1.4
@@ -53,9 +61,10 @@ typography:
     fontSize: "18px"
     lineHeight: 1.9
 rounded:
+  day: "5px"
   control: "8px"
   inset: "12px"
-  folio: "16px"
+  card: "16px"
   pill: "999px"
 spacing:
   compact: "8px"
@@ -63,7 +72,7 @@ spacing:
   item-gap: "16px"
   inset: "24px"
   record: "32px"
-  section: "120px"
+  section: "clamp(58px, 7vw, 100px)"
 components:
   button-primary:
     backgroundColor: "{colors.accent}"
@@ -95,147 +104,125 @@ components:
   key-record:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.folio}"
-    padding: "32px"
+    rounded: "{rounded.card}"
+    padding: "{spacing.record}"
   key-status:
     backgroundColor: "{colors.accent-wash}"
     textColor: "{colors.accent}"
     rounded: "{rounded.pill}"
     padding: "4px 11px"
   project-tab-selected:
-    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "11px 17px"
+  button-quiet-hover:
+    backgroundColor: "{colors.line}"
+  day-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-contrast}"
+    rounded: "{rounded.day}"
+    height: "36px"
+  navigation-current:
+    textColor: "{colors.accent}"
+    padding: "16px 0"
+  key-status-inactive:
+    backgroundColor: "{colors.surface-2}"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.pill}"
+    padding: "4px 11px"
 ---
 
-# Design System: Kengwang identity archive
+# Design System: Kengwang developer portfolio
 
 ## Overview
 
-**Creative North Star: "Digital identity archive"**
+**Creative North Star: "Kengwang’s voxel portrait"**
 
-Cool gray folios hold a real developer's identity, software and public keys. Deep teal marks actions and selected states; generous space and large, tightly spaced names make the archive feel deliberate without adding documentary ornament. The authentic Minecraft avatar and actual project screenshots supply its character.
+The pixel KW mark and the original avatar identify Kengwang. A three-dimensional version of the avatar comes apart and turns in place. Its small red cubes echo the punctuation beside the developer’s name.
 
-Compact controls and direct Chinese labels keep browsing practical. Motion opens the identity folio and responds to selection, pointer movement and copying. The same visual roles work in light and dark themes, with reduced motion preserving the content and controls.
+Warm paper, charcoal type and open space give real software interfaces room to breathe. The GitHub calendar, public fingerprints and friends’ portraits carry the detail. Keep the surrounding Chinese copy short and factual.
 
 **Key Characteristics:**
 
-- Cool neutral surfaces with one teal accent family.
-- Manrope headings and Chinese system fallbacks; monospaced fingerprints.
-- Rounded folios beside restrained, divided directory rows.
-- Real identity and software imagery.
-- Direct labels, accessible controls and optional motion.
+- Pixel KW mark, voxel portrait and red punctuation.
+- Geist headings, Chinese system type and monospaced technical values.
+- Real project imagery and dated GitHub events.
+- Flat directories with fine dividers and visible actions.
 
 ## Colors
 
-The palette combines cool paper-like surfaces, blue-gray text and a deep teal accent. Frontmatter contains the normative light and dark values; CSS semantic variables switch between those two sets.
-
 ### Primary
 
-- **Deep Teal** (`accent`): primary buttons, selected filters, key status, important icons, focus outlines and the wordmark's period.
-- **Teal Wash** (`accent-wash`): the public-key invitation and active-key badge background.
-- **Action Contrast** (`accent-contrast`): text on filled accent controls.
-- **Light Teal** (`dark-accent`): the corresponding accent on dark surfaces, paired with `dark-accent-contrast`.
+- **Vermilion** (`red`) marks the KW full stop, name, selected project underline and activity tints.
+- **Brick red** (`accent`) carries action text, icons, focus and selected controls. Pair solid fills with `accent-contrast` and active key labels with `accent-wash`.
 
 ### Neutral
 
-- **Cool Gray Ground** (`bg`): page canvas and sticky header.
-- **Folio White** (`surface`): identity folio, key records, project cards and search fields.
-- **Inset Gray** (`surface-2`): project showcase, quiet controls, image grounds and command examples.
-- **Blue-Black Ink** (`ink`): main content and headings.
-- **Slate Text** (`muted`): supporting descriptions, metadata and inactive navigation.
-- **Folio Divider** (`line`): toolbar borders, row separators and secondary-control borders.
-- **Dark counterparts** (`dark-bg`, `dark-surface`, `dark-surface-2`, `dark-ink`, `dark-muted`, `dark-accent-wash`, `dark-line`): preserve those roles in the dark palette. System preference applies until a manual light/dark choice overrides it.
+- **Warm paper** (`bg`) extends under the sticky header. Use `surface` for search fields, key records and project cards with images. Use `surface-2` for inset examples, image backgrounds and quiet controls.
+- **Charcoal** (`ink`) carries headings and body text. Use `muted` for supporting facts and `line` for dividers.
 
-**The Semantic Theme Rule.** Use the existing semantic CSS variables for surfaces, text, borders and actions so the complete composition changes theme together.
+**The Theme Rule.** Use semantic CSS variables so system and manual theme changes reach every control. The dark palette pairs warm off-white text with charcoal surfaces and brighter reds.
 
 ## Typography
 
-**Display and Body Font:** Manrope Variable with PingFang SC, Microsoft YaHei and sans-serif fallbacks.
-
-**Mono Font:** JetBrains Mono Variable with a monospace fallback.
-
-Manrope gives Latin identity and project names a precise, open shape. Chinese retains familiar system rendering. Fingerprints and command text use the mono face so long technical strings remain distinguishable.
+Geist Variable gives the name and project titles compact Latin letterforms. PingFang SC and Microsoft YaHei carry Chinese text. JetBrains Mono Variable distinguishes code, fingerprints and calendar months.
 
 ### Hierarchy
 
-- **Display:** the large identity name, with a teal period. At intermediate widths it becomes 76px; on mobile it uses `clamp(55px, 13vw, 78px)`, and at 375px or narrower, 52px.
-- **Headline:** directory page titles. On mobile they become 35px with a 1.45 line height.
-- **Section:** major home sections. Mobile uses 27px; project card headings range from 27px to 24px and key record headings from 22px to 18px.
-- **Body:** the base reading style; descriptions commonly use 13–14px and a 1.9 line height. Supporting labels range from 11–13px according to context.
-- **Button:** compact, medium-heavy action text. Key copy controls reduce to 12px while retaining explicit verbs.
-- **Fingerprint:** grouped four-character blocks with wrapping anywhere. Mobile reduces to 15px; it remains prominent relative to nearby metadata.
+- **Display** fits the name on one line. At intermediate widths use `7.7vw`, then `min(15.5vw, 88px)` on mobile.
+- **Headline** introduces directories. **Section** marks homepage groups and **Title** identifies the featured project. Let long repository names wrap.
+- **Body** carries descriptions. Use quieter text for dates and counts, with tabular numerals in the calendar.
+- **Button** labels name the action. Compact copy controls use smaller type (12px).
+- **Fingerprint** stays prominent on mobile (15px). Group long hexadecimal fingerprints in fours and preserve the original value for copying.
 
-**The Readable Material Rule.** Keep technical material selectable, monospaced and able to wrap; do not clip fingerprints or shrink them to fit a single line.
+**The Selectable Text Rule.** Keep fingerprints, checksums and commands selectable and allow wrapping anywhere.
 
 ## Layout
 
-The shared shell is capped at 1200px with 48px desktop side margins. At 1100px or narrower, side margins become 32px; at 767px or narrower they become 20px; at 375px or narrower they become 16px. The sticky header is 76px tall on desktop and 68px on mobile. Navigation remains visible as ordinary links.
+Center the page within 1200px. Side gutters step from 48px to 32px, 20px and 16px at 1100px, 767px and 375px respectively. The sticky header shrinks from 84px to 68px on mobile.
 
-Desktop compositions use asymmetry where it clarifies the artifact: identity copy and portrait use a 1.25:1 split; project image and story use 1.65:1; key records sit beside a 280px raw-file column. Project and friend directories use two columns. At the mobile breakpoint these become single columns, the raw-file help follows the records, search fields fill the width and action rows wrap. Project tabs keep their visible labels and keyboard selection.
+The name and portrait occupy nearly equal columns. Below them, pair a narrow introduction (36%) with a wider area for imagery or linked content (60%). Use the fluid section spacing between divided groups. Project and friend directories use two columns. Key records sit beside a raw-file column (280px, then 250px).
 
-Spacing is generous between home sections and compact within records. Desktop home sections commonly start 120px apart; mobile section spacing is approximately 70–78px. Key records have 32px padding, reduced to 26px at intermediate widths and 22px on mobile, then 18px on the narrowest screens. Directory content uses divided rows rather than placing every item inside a card.
+At 767px and below, stack the portrait beneath the contacts, project art above its description and the calendar above events. Keep all navigation links visible. Fit project tabs into three columns, then two at 560px. Stack directory columns, stretch search to fit and place raw-file links after the records. Reduce record padding from 32px through 26px and 22px to 18px at the gutter breakpoints.
 
 ## Elevation & Depth
 
-Depth combines tonal layering with selective soft shadows. The identity folio and home key specimen float; ordinary key records, directory rows, toolbars and controls stay flat. Thin dividers separate information without simulating a paper texture or inventing document markings.
-
-### Shadow Vocabulary
-
-- **Folio shadow:** `var(--shadow)`, defined as `0 22px 50px -22px #294e6240` in light mode and `0 22px 50px -22px #050f17a0` in dark mode. Used beneath the portrait folio, its middle sheet and the key specimen.
-- **Action hover:** `0 8px 16px -9px var(--accent)` on primary buttons.
-- **Screenshot lift:** `drop-shadow(0 15px 18px #13323c26)` beneath the home project image.
-
-The portrait's rear sheets rotate to −10° and −5°. Its opening animation runs once on entry; mouse movement adds a restrained spring tilt, reset on pointer exit. Project selection scales the incoming screenshot from .97 to 1 while restoring opacity over .42s. Standard controls transition in roughly .2–.25s, with `cubic-bezier(.16,1,.3,1)` used for the more expressive movement. Reduced motion removes animation, smooth scrolling and decorative hover transforms; pointer tilt is disabled.
+The portrait has shaded faces, dashed guides and a soft oval shadow that widens as the parts separate. A faint drop shadow separates an actual screenshot from its tinted background. Keep the header, key records and directory rows flat. A primary button lifts slightly on hover.
 
 ## Shapes
 
-Content folios use gently rounded corners (`folio`), compact controls use the smaller `control` radius and friend avatars/inset blocks use `inset`. Pills are reserved for filters and concise key statuses. Screenshots keep their own authentic UI within the surrounding folio. Thin, cool dividers and open rows give directories structure without enclosing every fact.
+Square pixels define the KW mark and voxel edges. Round portraits identify people. Use small corners for controls, medium corners for image wells and command blocks, and larger corners for full key records and project cards. Filters and short key statuses use pills. Thin rules divide open lists.
 
 ## Components
 
-### Buttons
+### Navigation and controls
 
-Filled teal buttons carry direct route or download actions; quiet buttons carry copying, reset and load-more actions. Both share the control radius, 48px minimum height, inline icon spacing and modest hover lift. Quiet hover uses the divider color; primary hover adds the action shadow. Active state scales to .98. Copy buttons use a 38px minimum height and 9px 13px padding. Busy copying disables the button; successful copying changes the icon and visible label to “已复制”, announces success and resets after 3.5 seconds. Failure exposes a status message with an ordinary raw-file route available nearby.
+Place the KW home link, 项目, 动态, 公钥, 友链 and theme switch in one row. Underline the current directory in red. Keep the skip link and visible keyboard focus (2px outline, 5px offset). Search outlines its container with a closer offset (2px). Wrap filters, expose their pressed state and announce result counts.
 
-All focusable controls receive a teal 2px outline with a 5px offset. Search uses a 2px offset on its containing field. Icon controls have accessible names and a tonal hover background; the theme control also has a thin border.
+### Portrait
 
-### Navigation
+Once the main portrait clears the sticky header, a small canvas portrait docks near the viewport edge. Two pixel jets respond to scrolling. A narrow gauge tracks page progress. Drag to either edge or use the arrow keys, then activate to return to the top. Keep the dock away from controls and suppress motion when requested.
 
-The compact wordmark, three route links and theme switch sit in one sticky header. Inactive links use muted text; the active route uses ink with a teal underline. Mobile removes the separate GitHub shortcut while preserving the three directory links. The theme switch cycles system, light and dark preferences. The first keyboard action reveals the skip link above the page.
+The rear KW plate opens a clock, a scannable site URL and a maintenance port. The reset sequence affects only the model. Keep the same avatar on the repairable 404 page. Pair calendar and city views without adding another top-level route. Each key chip uses its fingerprint for the traces, pins and engraving. Keep the full selectable fingerprint and primary actions outside the flip interaction.
 
-### Filters, Search and Status
+Keep the original pixel image visible until the canvas is ready. Drag horizontally or use the left and right arrows to rotate. Home restores the angle. Activating the portrait or the layer button separates or reassembles the parts. Long press scatters the blocks. Shift, two fingers or the scan button reveal the circuit. F2 or a triple click on the KW mark exposes live inspection. Preserve vertical touch scrolling when the lens is off. Keep the basic Canvas 2D renderer available without WebGL 2. Reduced motion removes the entrance and pointer tilt and applies requested changes immediately.
 
-Directory filter buttons wrap and use a filled teal pill for selection. Their pressed state is exposed through `aria-pressed`. Search is an inset light surface with a visible icon and a programmatic label; its borderless input inherits the current theme. Result counts announce changes politely. Key status pills use the teal wash for active records and neutral tones for historical records, always retaining a text label.
+### Projects and friends
 
-### Cards and Directory Rows
+Use real project names as tabs with roving focus, arrow keys, Home and End. Mark selection with an accent icon and red underline, switching to accent text on mobile. Contain screenshots without cropping. Use a project-specific illustration when appropriate. In directories, use divided rows for projects without screenshots, repositories and friends. The homepage shows six staggered friend portraits across, then three per row on mobile.
 
-Key records and project screenshot cards use folio corners and the main surface color. Key records are flat and prioritize the fingerprint, followed by algorithm/dates, disclosures and direct actions. Projects without imagery, repository links and friend entries use open, divided rows. Do not manufacture a screenshot or card decoration to fill missing evidence.
+### GitHub activity
 
-### Native Disclosures
+Only dates with public events are buttons. Their tint reflects event count. Hover and selection use solid accent. Keep the date and count in the accessible name. Pair the calendar with linked events and a visible update time. Preserve the last snapshot when refresh fails.
 
-Key subkeys, associated identities and provenance use native `details`/`summary` with divided rows and a rotating chevron. Summary text stays concise; fingerprints and hashes wrap inside the revealed content. Disclosure remains usable without a custom widget runtime.
+### Public keys
 
-### Project Tabs and Identity Folio
+Pair fingerprint-derived line art with the key name and a written status. Keep the fingerprint, purpose, algorithm and dates legible. Use native disclosures for subkeys, identities, provenance and eligible SSH authorization commands. Only active SSH authentication keys offer that command.
 
-Project tabs sit on the inset gray showcase with a folio-colored selected tab. `tablist`, `tab` and `tabpanel` semantics, roving focus, arrow keys and Home/End support match the visible selection. Desktop places the real screenshot beside its story; mobile stacks them.
-
-The identity folio holds the authentic Minecraft avatar with its handle and GitHub control. Rear sheets and restrained movement provide the signature. The avatar has responsive WebP sources and descriptive alternative text; project screenshots retain their factual descriptions. These assets establish identity without extra slogans or secondary labels.
+Use filled buttons for downloads and quiet buttons for copying or clearing filters. Announce copy success, show a manual fallback on failure and retain ordinary links to static raw files. Keep the artwork decorative.
 
 ## Do's and Don'ts
 
-### Do:
-
-- **Do** use semantic theme variables across surfaces and controls.
-- **Do** preserve the authentic avatar, actual project screenshots and useful factual descriptions.
-- **Do** keep direct Chinese labels, ordinary route links, visible keyboard focus and native disclosures.
-- **Do** wrap fingerprints and long technical values, keeping copy and raw-file actions close to the material.
-- **Do** keep the responsive single-column layout and honor reduced-motion preferences.
-
-### Don't:
-
-- **Don't** add slogans, filler instructions, decorative eyebrows or redundant secondary labels.
-- **Don't** invent certification marks, archive numbers, terminal previews or project evidence.
-- **Don't** turn every directory row into a floating card or spread the folio shadow across ordinary records.
-- **Don't** make key retrieval or core navigation depend on animation or client-side controls.
+- **Do** preserve Chinese labels, original project names and meaningful image alternatives.
+- **Do** keep core navigation, key details and downloads usable without JavaScript.
+- **Do** respect reduced motion across the portrait, theme changes and hover effects.
+- **Don't** add slogans, duplicate labels, invented statistics or simulated terminals.
+- **Don't** imply verification with fingerprint art or replace a full fingerprint with its illustration.

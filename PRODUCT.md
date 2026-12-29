@@ -22,9 +22,10 @@ A Chinese personal homepage with projects, live public GitHub activity, friends 
 - Public-key types and purposes are extensible, with rotation and history. Raw-key URLs work without JavaScript.
 - No runtime backend, database, comment system or friend-submission service.
 - Chinese first; preserve original project names.
+- Use only the English name Kengwang for the owner in visible content, accessible names, structured data and public profiles.
 
 ## Brand Commitments
-User chose the digital identity archive direction, with animation, light/dark themes and reduced-motion support. The first viewport features Kengwang's name, real avatar and a concise introduction, opening into projects, keys and friends. Code-led implementation; no image-generation tool is available.
+Kengwang is a software developer. Give the original pixel avatar a tactile 3D counterpart that visitors can rotate and disassemble. Show real project interfaces, GitHub events, fingerprint art and friends. No music-themed site metaphors. Keep light, dark and reduced-motion support.
 
 User refinement: remove slogans, filler instructions and secondary labels. Navigation, grouping and operations should make the layout understandable. Decisions must improve UX, DX and AX together without regressions: share typed content across semantic HTML, public manifests and tests.
 

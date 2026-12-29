@@ -7,15 +7,16 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   ssr: true,
   buildDir: '.nuxt',
+  experimental: { viewTransition: true },
   modules: ['motion-v/nuxt'],
   css: ['~/assets/css/main.css'],
   app: {
     baseURL,
-    pageTransition: { name: 'page', mode: 'out-in' },
+    viewTransition: true,
     head: {
       htmlAttrs: { lang: 'zh-CN' },
       title: 'Kengwang | 个人主页',
-      meta: [{ name: 'theme-color', content: '#f2f5f6' }],
+      meta: [{ name: 'theme-color', content: '#f5f4f0' }],
       link: [
         { rel: 'icon', type: 'image/png', href: `${baseURL}images/favicon.png` },
         { rel: 'alternate', type: 'application/json', href: `${baseURL}site.json`, title: 'Site manifest' },

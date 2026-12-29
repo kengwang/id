@@ -1,4 +1,5 @@
 import { resolve, relative, isAbsolute, extname } from 'node:path'
+import { cardResponse, cardVary, wantsCard } from '../shared/card'
 const root = resolve('.output/public')
 const base = '/' + (process.env.NUXT_APP_BASE_URL || '/').replace(/^\/+|\/+$/g, '')
 const prefix = base === '/' ? '' : base
@@ -18,6 +19,7 @@ const server = Bun.serve({
     try { path = decodeURIComponent(url.pathname) } catch { return new Response('Bad request', { status: 400 }) }
     if (prefix && path !== prefix && !path.startsWith(prefix + '/')) return new Response('Not found', { status: 404 })
     path = path.slice(prefix.length) || '/'
+    if (path==='/' && ['GET','HEAD'].includes(request.method) && wantsCard(request.headers)) return cardResponse(request,prefix)
     let target = resolve(root, '.' + path)
     const rel = relative(root, target)
     if (rel.startsWith('..') || isAbsolute(rel)) return new Response('Not found', { status: 404 })
@@ -31,7 +33,7 @@ const server = Bun.serve({
       'content-type': contentTypes[extname(target)] || 'application/octet-stream',
       'x-content-type-options': 'nosniff',
       'cache-control': path.startsWith('/_nuxt/') ? 'public, max-age=31536000, immutable' : 'no-cache',
-      vary: 'Accept-Encoding',
+      vary: path==='/' ? 'Accept-Encoding, '+cardVary : 'Accept-Encoding',
     })
     const accepted = new Map((request.headers.get('accept-encoding') || '').split(',').map(item => {
       const [name, ...options] = item.trim().split(';')

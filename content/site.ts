@@ -1,6 +1,5 @@
 export const site = {
   name: 'Kengwang',
-  chineseName: '坑王',
   description: 'C# / .NET 开发者，参与音乐软件与安全项目。',
   email: 'github@kengwang.com.cn',
   github: 'https://github.com/kengwang',

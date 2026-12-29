@@ -3,7 +3,7 @@ useHead({ htmlAttrs: { lang: 'zh-CN' } })
 </script>
 
 <template>
-  <!-- THESIS: A real developer's digital identity archive opens into actual work, keys and friends. OWN-WORLD: Cool gray folios, deep teal, Manrope, portrait cutout, compact rounded controls. STORY: Meet Kengwang, explore software, retrieve public keys. FIRST VIEWPORT: Large name at left; portrait folio right; three archive tabs anchor the bottom. FORM: User-pinned digital identity archive; seed user-pinned-digital-identity. SIGNATURE: The portrait folio opens once, then project selection and key-copy feedback animate in response. FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+  <!-- THESIS: Kengwang, a software developer. OWN-WORLD: voxel avatar, Geist and red accents on warm neutral surfaces. STORY: identity, software, GitHub, keys, friends. FIRST VIEWPORT: developer name beside an interactive exploded assembly. FORM: user-pinned developer portfolio, seed 5669e030. SIGNATURE: rotate and inspect the voxel build. -->
   <div class="site">
     <a class="skip-link" href="#main">跳到主要内容</a>
     <SiteHeader />

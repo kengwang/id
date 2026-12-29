@@ -36,6 +36,36 @@ GitHub 数据有构建时快照；浏览器访问时尝试刷新，缓存 15 分
 
 头像和项目截图来源见 `content/assets/SOURCES.md`。友链来自公开博客，其存在不表示对方已确认本站地址。页面使用 WebP 与响应式尺寸；安装 ImageMagick 后可用 `bun run assets:build` 重新生成。部署直接使用提交的图片，无需安装图片工具。
 
+## 首页交互
+
+- `app/utils/voxel.ts` 定义头像模型，`usePortrait.ts` 处理操作，`portraitGL.ts` 用 Three.js 批量绘制。拖动或按左右方向键旋转，点击或按回车拆解与组装，Home 键复位。长按让体素散开，松开后回弹。按住 Shift、双指触摸或点击扫描图标透视电路。
+- 在首页按 F2 或连点三次 KW 进入调试视图，点选体素查看部件、模型坐标和颜色，Esc 退出。统计值来自当前画面。减少动态效果时停用自动运动和解体，保留手动旋转和拆解。
+- WebGL 2 不可用时回退到 Canvas 2D，保留表情、组装和旋转。关闭 JavaScript 时显示原头像。
+- `shared/activity.ts` 按上海时区把公开事件归入日历。着色只表示当前数据里有对应的事件，未着色的日期不能用于推断当天没有贡献。
+- `app/components/KeyArt.vue` 根据公开指纹生成装饰图案。核对身份时请比对完整指纹。
+
+### 维护面板与彩蛋
+
+把头像转到背面后点 KW 盖板，或聚焦头像按 End。时钟使用访客本地时间，二维码编码构建时的站点地址和子路径。点下方接口可展开静态数据入口，Reset 只重播启动动画。点击 404 头像可修复并回首页。
+
+拖动 KW 可散开像素。首页输入 ↑ ↑ ↓ ↓ ← → ← → B A 可开启十秒低分辨率模式。头像还会响应空闲、快速旋转、网络与主题变化。
+
+### 贡献城市
+
+点击播放可从 2017 年开始回放，时间轴支持逐日定位，年份选择器定位到所选年份的最后一个已收录日期。切换夜景后可按当前视角导出 3840×2160 PNG。地标和页脚方块下的地下开发史共用 `content/milestones.ts`，日期采用 GitHub 仓库的创建时间、版本发布时间或博客发表时间（UTC）。`/data/milestones.json` 提供同一份记录。最早可见仓库按目前仍公开的仓库排序，包含 Fork。
+
+### 本地工具与彩蛋
+
+- 首页头像从顶部滚出后会缩成悬浮头像。拖动可停靠在左右两侧，键盘左右键也可切换。底部刻度显示阅读进度，点击头像回到顶部。
+- 将照片拖到首页或点头像旁的图片图标，调节精度和深度，拖动旋转或按方向键，导出透明背景 PNG。图片、视频与音频均在浏览器中处理。
+- 点击导航栏行星或按 G，按需加载 Rapier 2D，让可见元素的副本落下。拖放可抛掷，Esc 或恢复按钮退出。原页面保留表单和滚动状态。
+
+### 日历数据
+
+`bun run sync:calendar` 更新 GitHub 公开日历。加 `--all` 可重新抓取所有年份。每次 Pages 构建刷新当年数据，失败时保留已有年份。每栋楼代表一天，颜色和高度表示当天贡献数。点击后优先显示已有的当天公开事件，并提供 GitHub 当天链接。贡献日历和公开事件是两个数据源，日期及数量可能不同。
+
+首批 2017–2025 年数据来自 GitHub 的公开贡献日历。2026 年截至 12 月 13 日的快照来自 [公开日历镜像](https://github-contributions-api.jogruber.de/v4/kengwang?y=2026)，总数与 GitHub GraphQL 核对一致。只保存每日计数。
+
 ## 公钥
 
 已合并 GitHub 和个人 README 中公开的 OpenPGP 导出，核对主指纹，并保留来源文件。主指纹：
@@ -94,6 +124,10 @@ ID 使用小写字母、数字和连字符，发布后保持不变。轮换时�
 保留生成的 `404.html`，不要加 SPA catch-all 重定向，避免不存在的 `/keys/...` 返回首页。Cloudflare 使用 `public/_headers` 的缓存、CORS 和 nosniff 配置；GitHub Pages 不支持自定义响应头，`.asc` 可能以下载内容类型返回，但正文仍是公钥原文。预览服务器将公钥作为纯文本返回。
 
 ## 机器读取与维护
+
+`/me.txt` 为静态名片。Bun 预览、Nuxt 开发服务器及 Cloudflare Pages 的 `functions/index.ts` 还会为 curl 或显式请求 `text/plain` 的客户端在根路径返回名片。GitHub Pages 直接使用 `curl -fsSL https://站点/子路径/me.txt`。
+
+`/me.json`、`/projects.json` 分别提供个人资料与项目。`/data/contributions.json` 按年份保存从 1 月 1 日起的逐日计数数组。
 
 `/site.json` 提供资料、页面和数据入口；`/data/github.json`、`/data/friends.json` 与 `/keys/index.json` 提供结构化数据。另生成 `/llms.txt`、`/sitemap.xml` 和 `/robots.txt`。这些文件由 `bun run content:build` 生成，不要手动维护副本。
 

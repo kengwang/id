@@ -39,6 +39,9 @@ id_ed25519
 /public/keys/
 /public/data/
 /public/site.json
+/public/me.json
+/public/me.txt
+/public/projects.json
 /public/sitemap.xml
 /public/llms.txt
 /public/robots.txt

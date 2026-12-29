@@ -29,6 +29,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun test
       - run: bun run check
+      - run: bun run sync:calendar
       - run: bun run generate
         env:
           NUXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}

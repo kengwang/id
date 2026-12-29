@@ -1,26 +1,31 @@
 <script setup lang="ts">
-import { site } from '../../content/site'
 const theme = useTheme()
 const route = useRoute()
-const links = [{ to: '/projects/', label: '项目' }, { to: '/keys/', label: '公钥' }, { to: '/friends/', label: '友链' }]
+const mark=useMarkDrag()
+const links = [{ to: '/projects/', label: '项目' }, { to: '/#activity', label: '动态' }, { to: '/keys/', label: '公钥' }, { to: '/friends/', label: '友链' }]
 </script>
 
 <template>
   <header class="site-header">
     <div class="shell header-inner">
-      <NuxtLink to="/" class="wordmark" aria-label="k. Kengwang 首页">
-        <span class="brand-symbol" aria-hidden="true">k<span>.</span></span>
-        <span>Kengwang</span>
+      <NuxtLink to="/" class="wordmark" aria-label="KW. Kengwang 首页" draggable="false"
+        :class="{flying:mark.flying.value}" @pointerdown="mark.down" @pointermove="mark.move"
+        @pointerup="mark.up" @pointercancel="mark.up" @click.capture="mark.click">
+        <PixelMark />
       </NuxtLink>
       <nav class="main-nav" aria-label="主导航">
-        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" :aria-current="route.path.startsWith(link.to.slice(0, -1)) ? 'page' : undefined">{{ link.label }}</NuxtLink>
+        <NuxtLink v-for="link in links" :key="link.to" :to="link.to" :aria-current="!link.to.includes('#') && route.path.startsWith(link.to.slice(0, -1)) ? 'page' : undefined">{{ link.label }}</NuxtLink>
       </nav>
       <div class="header-actions">
-        <a :href="site.github" class="header-github" target="_blank" rel="noopener noreferrer">GitHub <AppIcon name="external" :size="15" /></a>
+        <GravityMode/>
         <button class="icon-button theme-button" :aria-label="theme.label.value" :title="theme.label.value" @click="theme.cycle">
-          <AppIcon :name="theme.ready.value ? theme.preference.value === 'dark' ? 'moon' : theme.preference.value === 'light' ? 'sun' : 'system' : 'system'" />
+          <AppIcon :name="theme.ready.value ? theme.isDark.value ? 'moon' : 'sun' : 'system'" />
         </button>
       </div>
     </div>
   </header>
 </template>
+<style scoped>
+.wordmark { touch-action:none; user-select:none; }
+.wordmark.flying svg { opacity:0; }
+</style>
