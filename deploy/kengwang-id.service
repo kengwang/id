@@ -1,0 +1,27 @@
+[Unit]
+Description=Pull and verify the static Kengwang homepage
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=kwid
+Group=kwid
+EnvironmentFile=-/etc/kengwang-id.conf
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/kengwang-id/pull.py
+StateDirectory=kengwang-id
+StateDirectoryMode=0700
+TimeoutStartSec=12min
+ProtectSystem=strict
+ReadWritePaths=/opt/1panel/www/sites/id.kengwang.com.cn/releases
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+UMask=0022
+MemoryMax=256M

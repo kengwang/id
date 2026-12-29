@@ -113,6 +113,14 @@ ID 使用小写字母、数字和连字符，发布后保持不变。轮换时�
 
 `NUXT_PUBLIC_SITE_URL` 只填源站，例如 `https://id.kengwang.com.cn`，不含子路径。`NUXT_APP_BASE_URL` 填 `/` 或 `/repository/`。环境变量在生成前设置。页面、图片、公钥链接、canonical、站点地图和机器可读清单均使用相同前缀。
 
+### 正式站
+
+`https://id.kengwang.com.cn/` 使用独立的根路径构建。推送到 main、手动运行或每天 UTC 19:26 触发 `.github/workflows/production.yml`。工作流刷新公开数据、运行 Bun 检查并发布 GitHub Release。失败的构建不会替换当前站点。
+
+`scripts/pack-site.ts` 输出逐文件 gzip 拼接的 `site.pack` 和带偏移、长度及 SHA-256 的 `manifest.json`。在生成根路径构建后设置 `GITHUB_SHA` 为当前提交，运行 `bun scripts/pack-site.ts` 和 `python3 -B deploy/test_pull.py` 可本地验证打包、增量复用、续传和回滚。
+
+服务器通过 systemd 定时检查最新版，直接向 GitHub 请求发布摘要。可用 `RELEASE_RELAY` 指定下载中转域名后缀。只拉取变更区间，逐文件验证后原子切换并执行 HTTPS 检查。保留最近三个版本。站点包只包含公开静态文件，服务器不会从包内执行脚本。`deploy/` 中的更新器、服务单元和站点规则需单独安装或升级。
+
 ### GitHub Pages
 
 仓库为 `kengwang/id`。`.github/workflows/pages.yml` 在推送到 `main` 或手动触发时运行测试、类型检查、静态构建和原文校验，再由独立部署任务发布到 Pages。工作流读取 Pages 配置中的站点 origin 和 base path，自定义域名在 Pages 设置中配置。`.github/workflows/ci.yml` 对 PR 执行检查，额外验证 `/id/` 子路径部署，也可手动触发。
