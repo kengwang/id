@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  PhPlay, PhPause, PhCube, PhImage, PhPlanet, PhSunHorizon, PhArrowCounterClockwise,
+  PhPlay, PhPause, PhCube, PhImage, PhPlanet, PhSunHorizon, PhArrowCounterClockwise, PhPower,
   PhArrowUpRight, PhArrowRight, PhArrowLeft, PhKey, PhGithubLogo, PhEnvelopeSimple,
   PhSun, PhMoon, PhMonitor, PhCopy, PhCheck, PhDownloadSimple, PhMagnifyingGlass,
   PhGitBranch, PhGitCommit, PhGitPullRequest, PhStar, PhArrowClockwise, PhX,
@@ -8,7 +8,7 @@ import {
   PhFileCode, PhTelegramLogo, PhShieldCheck, PhGlobe,
 } from '@phosphor-icons/vue'
 const icons = {
-  play:PhPlay, pause:PhPause, cube:PhCube, image:PhImage, gravity:PhPlanet, sunset:PhSunHorizon, rewind:PhArrowCounterClockwise,
+  play:PhPlay, pause:PhPause, cube:PhCube, image:PhImage, gravity:PhPlanet, sunset:PhSunHorizon, rewind:PhArrowCounterClockwise, power:PhPower,
   external: PhArrowUpRight, right: PhArrowRight, left: PhArrowLeft, key: PhKey,
   github: PhGithubLogo, mail: PhEnvelopeSimple, sun: PhSun, moon: PhMoon,
   system: PhMonitor, copy: PhCopy, check: PhCheck, download: PhDownloadSimple,

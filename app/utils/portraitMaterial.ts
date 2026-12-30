@@ -32,11 +32,14 @@ export function portraitMaterial(core: boolean) {
     defines: core ? { CORE: 1 } : {},
     uniforms: {
       lens:{value:new T.Vector3()}, time:{value:0}, debug:{value:false},
+      visor:{value:null},
       lightLevel:{value:0}, apart:{value:0}, selected:{value:-1},
     },
     vertexShader: `
       #ifndef CORE
       attribute vec4 contact0, contact1, contact2, contact3, contact4, contact5;
+      attribute vec2 displayCell;
+      varying vec2 screenUV;
       #endif
       uniform float apart;
       uniform int selected;
@@ -52,6 +55,7 @@ export function portraitMaterial(core: boolean) {
         pick = gl_InstanceID == selected ? 1. : 0.;
         occlusion = 1.;
         #ifndef CORE
+          screenUV = normal.z>.99 ? (displayCell+vec2(uv.x,1.-uv.y))/vec2(11.,5.) : vec2(-1.);
           vec3 v = vec3(position.x,-position.y,position.z);
           vec4 ao;
           vec2 ab;
@@ -64,6 +68,10 @@ export function portraitMaterial(core: boolean) {
       }
     `,
     fragmentShader: `
+      #ifndef CORE
+      uniform sampler2D visor;
+      varying vec2 screenUV;
+      #endif
       uniform vec3 lens;
       uniform float time;
       uniform float lightLevel;
@@ -96,6 +104,10 @@ export function portraitMaterial(core: boolean) {
             float route = min(abs(local.y+2.3),abs(local.z-1.6));
             float signal = .55+.45*cos(local.z*1.4+local.y-time*3.);
             color += (1.-smoothstep(.035,.11,route))*lightLevel*vec3(.07,.86,.68)*signal;
+          }
+          if(screenUV.x>=0.){
+            vec4 led=texture(visor,screenUV);
+            color=mix(color,led.rgb,led.a);
           }
           if(debug){
             color = mix(vec3(.009,.022,.034),vec3(.042,.10,.118),abs(n.z));

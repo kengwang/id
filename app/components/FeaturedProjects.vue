@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { projects } from '../../content/projects'
 const selected = ref(0)
+const pet=usePetEvent()
+watch(selected,()=>pet.show('thinking'))
 const project = computed(() => projects[selected.value]!)
 const asset = useAsset()
 const imageSrcset = useImageSrcset()

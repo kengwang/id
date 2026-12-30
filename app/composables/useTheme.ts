@@ -1,5 +1,6 @@
 type Theme = 'system' | 'light' | 'dark'
 export function useTheme() {
+  const pet=usePetEvent()
   const preference = useState<Theme>('theme', () => 'system')
   const ready = useState('theme-ready', () => false)
   const systemDark = ref(false)
@@ -22,6 +23,7 @@ export function useTheme() {
     else preference.value = preference.value === systemTheme ? 'system' : systemTheme
     if (preference.value === 'system') delete document.documentElement.dataset.theme
     else document.documentElement.dataset.theme = preference.value
+    pet.show(isDark.value?'night':'day',1200)
     try { localStorage.setItem('kw-theme', preference.value) } catch { /* Theme still works for this visit. */ }
   }
   async function cycle(event: MouseEvent) {

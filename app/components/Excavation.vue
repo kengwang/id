@@ -2,6 +2,7 @@
 import { earliestVisibleRepo, milestones } from '../../content/milestones'
 import history from '../../content/contributions.json'
 const emit=defineEmits<{close:[]}>()
+const pet=usePetEvent()
 const levels=Object.entries(history).reverse().map(([year,days])=>({
   year, entries:milestones.filter(item=>item.date.startsWith(year)), total:days.reduce((a,b)=>a+b,0),
 }))
@@ -14,13 +15,14 @@ function rock(i:number,row:number){
     return 'M'+x+' '+Math.floor(hash*3)+'h1v14h-1Z'
   }).join('')
 }
-onMounted(()=>{shaft.value?.focus({preventScroll:true});shaft.value?.scrollIntoView({block:'start'})})
+onMounted(()=>{pet.show('dig');shaft.value?.focus({preventScroll:true});shaft.value?.scrollIntoView({block:'start'})})
+onBeforeUnmount(()=>{if(pet.cue.value.name==='dig')pet.show('plain')})
 </script>
 <template>
   <section id="underground" ref="shaft" aria-labelledby="underground-title" tabindex="-1">
     <header class="shell"><h2 id="underground-title">地下开发史</h2><button @click="emit('close')">回到地面 <AppIcon name="close" :size="17"/></button></header>
     <div class="mine">
-      <div class="lift"><div class="cab"><PixelMark/></div></div>
+      <div class="lift"><div class="cab"><PetReaction class="passenger" skin="miner"/></div></div>
       <article v-for="(layer,i) in levels" :key="layer.year" :style="{background:palette[i]}">
         <svg class="rock" viewBox="0 0 80 14" preserveAspectRatio="none" aria-hidden="true">
           <path :d="rock(i,1)" :fill="palette[i]"/>
@@ -60,7 +62,7 @@ header button,.return { min-height:44px; color:#ffc891; font-weight:600; }
 .mine { position:relative; }
 .lift { position:absolute; inset:0 auto 0 max(calc((100% - 1200px)/2 + 16px),5%); width:50px; border-inline:4px solid #141518; background:repeating-linear-gradient(#342f31 0 4px,#161416 4px 22px); z-index:1; }
 .cab { position:sticky; top:40vh; background:#ffd791; border:4px solid #ff8447; color:#231910; margin-inline:-10px; padding:11px 5px; box-shadow:0 8px 18px #100b0980; }
-.cab svg { width:100%; }
+.passenger { width:100%; }
 article { position:relative; }
 .rock { position:absolute; width:100%; height:calc(100% + 46px); top:-46px; pointer-events:none; }
 .stratum { position:relative; display:grid; grid-template-columns:34% 1fr; gap:22px; padding:52px 6% 88px 13%; align-items:center; min-height:260px; }

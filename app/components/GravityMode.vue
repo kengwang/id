@@ -46,6 +46,7 @@ onBeforeUnmount(()=>{finish();window.removeEventListener('keydown',key);window.r
   <Teleport to="#teleports">
     <dialog ref="dialog" class="gravity-mode" aria-label="重力模式" @cancel.prevent="physics?.restore()">
       <div ref="stage" class="gravity-space" aria-hidden="true"/>
+      <PetReaction v-if="active" class="hanging" skin="panic"/>
       <button class="button button-primary" title="Esc" @click="physics?.restore()"><AppIcon name="rewind" :size="17"/>恢复页面</button>
     </dialog>
   </Teleport>
@@ -57,6 +58,8 @@ onBeforeUnmount(()=>{finish();window.removeEventListener('keydown',key);window.r
 .falling * {pointer-events:none!important;animation:none!important;transition:none!important}
 .falling.grab {z-index:1;cursor:grabbing}
 .gravity-mode>.button {position:absolute;top:18px;right:18px;min-height:42px}
+.gravity-mode .hanging {position:absolute;right:54px;top:56px;width:66px;transform-origin:50% 0;animation:hang-on 1s ease-in-out 3}
+@keyframes hang-on {25%{transform:rotate(15deg)}75%{transform:rotate(-12deg)}}
 .gravity .spin {animation:gravity-spin .8s infinite linear}
 @keyframes gravity-spin {to{transform:rotate(1turn)}}
 .header-actions .failed {position:absolute;right:20px;top:100%;background:var(--surface);padding:10px}

@@ -3,7 +3,7 @@ import { encode } from 'uqr'
 import keys from '../../content/keys.generated.json'
 
 defineProps<{ boot:string }>()
-defineEmits<{ reset:[]; close:[] }>()
+defineEmits<{ reset:[]; close:[]; shutdown:[] }>()
 const asset=useAsset()
 const config=useRuntimeConfig()
 const url=new URL(config.app.baseURL,config.public.siteUrl).href
@@ -29,6 +29,7 @@ onBeforeUnmount(()=>clearInterval(timer))
     </div>
     <footer>
       <button class="port" aria-label="维护接口" :aria-expanded="port" @click="port=!port"><i/></button>
+      <button class="power" type="button" aria-label="关机" title="关机" :disabled="!!boot" @click="$emit('shutdown')"><AppIcon name="power" :size="21"/></button>
       <button class="reset" :disabled="!!boot" @click="port=false; $emit('reset')">RESET</button>
     </footer>
     <nav v-if="port" aria-label="维护接口">
@@ -47,7 +48,10 @@ time { color:#70f7da; font-weight:650; letter-spacing:.06em; padding:6px 9px; ba
 .cpu,.pcb a { position:relative; width:47%; display:flex; }
 .cpu b { position:absolute; inset:33%; background:#131a1c; display:grid; place-items:center; color:#ffda8b; font-size:clamp(13px,1.35vw,18px); }
 .pcb svg { background:white; fill:black; width:100%; }
-.port { width:40%; }
+.port { width:34%; }
+.power { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; color:#70f7da; background:#0e1618; border:1px solid #48625e; }
+.power:hover,.power:focus-visible { color:#ff9f7c; border-color:currentColor; }
+.power:active { transform:translateY(2px); }
 .port i { width:100%; height:22px; background:#090d0f; border:2px solid #878f97; border-radius:7px; display:grid; place-items:center; transition:transform .3s; }
 .port i::after { content:""; height:6px; width:76%; background:repeating-linear-gradient(90deg,#e0aa5e 0 3px,#71462b 3px 6px); }
 .port[aria-expanded=true] i { transform:rotateX(50deg); }

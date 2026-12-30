@@ -1,3 +1,4 @@
+import {usePersonality,type Zone} from './usePersonality'
 import { createPortrait } from '../utils/voxel'
 import type { Cursor, createGL } from '../utils/portraitGL'
 import type { FaceMode } from '../utils/visor'
@@ -7,6 +8,7 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
   const canvas = ref<HTMLCanvasElement>()
   const gpuCanvas = ref<HTMLCanvasElement>()
   const ready = ref(false), enhanced = ref(false)
+  const powered = recovery ? ref(true) : useState('portrait-powered',()=>true)
   const expanded = ref(false), debug = ref(false), pinned = ref(false)
   const shift = ref(false), fingers = ref(false)
   const rear=ref(false), panel=ref(false), boot=ref(''), dizzy=ref(false), curious=ref(false)
@@ -14,10 +16,17 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
   let light=0, fault=recovery?1:0, idle=0
   let themeObserver:MutationObserver
   let bootTimer:ReturnType<typeof setTimeout>
-  const scanning = computed(() => !recovery && !panel.value && enhanced.value && !debug.value && (pinned.value || shift.value || fingers.value))
+  const scanning = computed(() => powered.value && !recovery && !panel.value && enhanced.value && !debug.value && (pinned.value || shift.value || fingers.value))
   const lens = ref({x:.5, y:.5})
   const metrics = ref(''), info = ref('')
+  const {cue}=usePetEvent()
   const copied = useState('last-copy', () => 0)
+  const pet=usePersonality(request)
+  const {gesture,effect,current:face,lifted}=pet
+  let zone:Zone='shell',lastHit=0
+  let previousFinger:Cursor|undefined
+  let fingerDir=0
+  let carryTimer:ReturnType<typeof setTimeout>
   const start = .57
   let yaw = start, pitch = .36, spread = 0
   let target = start, elevation = .36, turn = start
@@ -25,25 +34,30 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
   let paint: ReturnType<typeof createPortrait> | undefined
   let animation = 0, time = 0, frames = 0, sample = 0
   let drag: { x:number; y:number; id:number; yaw:number } | undefined
-  let moved = false, visible = false, reduced = false, scatter = false
+  let moved = false, visible = false, reduced = false
   let cursor:Cursor|undefined, lastMove = 0
   let observer:IntersectionObserver, media:MediaQueryList
   const touches = new Map<number,Cursor>()
   let lastInput = 0, lastTap = 0, taps = 0, logoTaps = 0, lastLogo = 0
   let mood:FaceMode = 'prompt', until = 0
-  let hold: ReturnType<typeof setTimeout>, idleTimer:ReturnType<typeof setInterval>
+  let idleTimer:ReturnType<typeof setInterval>
   let lastFace:FaceMode = 'prompt'
 
   function network(){
     offline.value=!navigator.onLine
+    if(!powered.value)return
     if(!offline.value)react('awake',1050)
     request()
   }
   function lighting(){
+    const was=dark.value
     dark.value=getComputedStyle(document.documentElement).colorScheme==='dark'
+    if(!powered.value)return
+    if(visible&&was!==dark.value&&!reduced)pet.react(dark.value?'squint':'winkR',850,'shield')
     request()
   }
   function service(open:boolean){
+    if(!powered.value)return
     cancel()
     clearTimeout(bootTimer)
     boot.value=''
@@ -56,6 +70,17 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     wake()
     request()
   }
+  function setPower(on:boolean){
+    if(recovery || powered.value===on || boot.value)return
+    const focus=frame.value?.contains(document.activeElement)
+    if(!on)service(false)
+    powered.value=on
+    until=0
+    lastInput=performance.now()
+    if(on&&!reduced)pet.react('awake',1400,'wave')
+    request()
+    if(focus)nextTick(()=>frame.value?.querySelector<HTMLButtonElement>(on?'.object':'.power-on')?.focus({preventScroll:true}))
+  }
   function reboot(){
     if(reduced){ service(false); return }
     const stages=['OFF','CPU  OK','RAM  OK','READY']
@@ -67,13 +92,16 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     next()
   }
   function expression(now:number):FaceMode {
+    if(!powered.value)return 'off'
     if (recovery) return broken()?'lost':'check'
     if (offline.value) return 'offline'
     if (panel.value) return 'off'
     if (!reduced && now < until) return mood
+    if(cue.value.until>Date.now() && !reduced){
+      if(cue.value.name==='loading')return 'busy'
+      if(cue.value.name==='thinking')return 'think'
+    }
     if (Date.now()-copied.value < 4000) return 'check'
-    if (curious.value) return 'right'
-    if (!reduced && now-lastInput > 30000) return 'asleep'
     if (cursor && !reduced && !scanning.value && !debug.value && !drag) {
       if (Math.hypot(cursor.x-.39,cursor.y-.57)<.13) return 'near'
       return cursor.x < .43 ? 'left' : 'right'
@@ -90,7 +118,7 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
   }
   function wake() {
     const now = performance.now()
-    if (now-lastInput > 30000) react('awake',950)
+    if (now-lastInput > 90000) react('awake',950)
     lastInput = now
   }
   function tick(now:number) {
@@ -100,10 +128,11 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     time=now
     const amount = reduced ? 1 : 1 - Math.exp(-dt/(drag ? .045 : .135))
     yaw+=(target-yaw)*amount
-    pitch+=(elevation-pitch)*amount
+    const tilt=!reduced && pet.friendly() && zone==='hair' && !drag && !scanning.value && !debug.value ? .09 : 0
+    pitch+=(elevation-tilt-pitch)*amount
     const dest = Number(expanded.value)
     spread+=(dest-spread)*amount
-    rear.value = !recovery && !expanded.value && !scanning.value && !debug.value && !scatter && Math.cos(yaw)<-.79
+    rear.value = powered.value && !recovery && !expanded.value && !scanning.value && !debug.value && Math.cos(yaw)<-.79
     if(rear.value && frame.value){
       const s=Math.sin(yaw), c=Math.cos(yaw), t=Math.sin(pitch)
       const style=frame.value.style
@@ -112,16 +141,21 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
       style.setProperty('--rear-matrix','matrix('+[-c,-s*t,0,Math.cos(pitch),0,0].join(',')+')')
     }
     dizzy.value = !recovery && !reduced && mood==='dizzy' && now<until && !panel.value
-    curious.value = !recovery && !reduced && !panel.value && !drag && !debug.value && !scanning.value && now-lastInput>16500 && now-lastInput<21100
+    const disabled=!powered.value||reduced||recovery||panel.value||debug.value||scanning.value||offline.value
+      ||rear.value||!!frame.value?.hasAttribute('data-flying')
+    const motion=pet.step(now,dt,now-lastInput,disabled || (dizzy.value&&!lifted.value),drag?undefined:cursor)
+    curious.value=motion.move==='tinker'
     idle+=(Number(curious.value)-idle)*amount
-    const power=(dark.value && !boot.value) || (recovery && broken() && !reduced && now%1800<400)
-    light+=(Number(power)-light)*amount
+    const illuminated=powered.value && ((dark.value && !boot.value) || (recovery && broken() && !reduced && now%1800<400))
+    light+=(Number(illuminated)-light)*amount
     fault+=(Number(broken())-fault)*amount
-    lastFace = expression(now)
+    lastFace = motion.face ?? expression(now)
+    face.value=lastFace
     let active = false
     if (gpu) {
       const scan = scanning.value ? {...lens.value,vx:0,vy:0} : undefined
-      const result = gpu.draw({light,fault,idle,yaw,pitch,spread,mode:lastFace,dt,time:now/1000,debug:debug.value,reduced,scan,scatter,pointer:drag ? undefined : cursor})
+      const result = gpu.draw({light,fault,idle,yaw,pitch,spread,mode:lastFace,dt,time:now/1000,debug:debug.value,reduced,scan,pointer:drag ? undefined : cursor,
+        action:recovery&&broken()&&now-lastInput<3400?'repair':drag&&moved&&!lifted.value?'turn':motion.move,blink:motion.blink,lift:motion.lift})
       active = result.active
       if (debug.value) {
         frames++
@@ -137,8 +171,8 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
       cursor.vx *= Math.exp(-dt*14)
       cursor.vy *= Math.exp(-dt*14)
     }
-    const moving = Math.abs(light-Number(power))+Math.abs(idle-Number(curious.value))+Math.abs(fault-Number(broken()))+Math.abs(target-yaw)+Math.abs(elevation-pitch)+Math.abs(dest-spread)>.001
-    if (!reduced && (moving || active || curious.value || debug.value || scanning.value || scatter)) animation=requestAnimationFrame(tick)
+    const moving = Math.abs(light-Number(illuminated))+Math.abs(idle-Number(curious.value))+Math.abs(fault-Number(broken()))+Math.abs(target-yaw)+Math.abs(elevation-tilt-pitch)+Math.abs(dest-spread)>.001
+    if (!reduced && (moving || active || motion.active || curious.value || debug.value || scanning.value)) animation=requestAnimationFrame(tick)
   }
   function request() {
     if (animation || !visible || document.hidden) return
@@ -148,6 +182,8 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
   function leave() {
     if (drag) return
     cursor = undefined
+    zone='shell'
+    pet.resetLook()
     target=turn; elevation=.36
     request()
   }
@@ -165,15 +201,15 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     request()
   }
   function down(e:PointerEvent) {
-    if (recovery || panel.value || e.button!==0) return
+    if (!powered.value || recovery || panel.value || e.button!==0) return
     wake()
     const el = e.currentTarget as HTMLElement
     el.setPointerCapture(e.pointerId)
     const p = point(e)
     if (e.pointerType==='touch') touches.set(e.pointerId,p)
     if (touches.size>1) {
-      clearTimeout(hold)
-      moved=true; scatter=false; fingers.value=true
+      clearTimeout(carryTimer)
+      pet.release();moved=true; fingers.value=true
       focusLens(p)
       return
     }
@@ -182,29 +218,47 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     drag = { x:e.clientX, y:e.clientY, id:e.pointerId, yaw }
     if (scanning.value) { moved=true; focusLens(p); return }
     if (debug.value) return
-    if (gpu && !reduced) hold=setTimeout(() => {
-      if (drag && !moved && !scanning.value && !debug.value && !reduced) {
-        scatter=true; moved=true; request()
-      }
-    },450)
+    zone=gpu&&!expanded.value&&!rear.value?gpu.zone(p.x,p.y):'shell'
+    previousFinger=p
+    fingerDir=0
+    if(pet.settling()&&zone==='shell'&&Math.abs(p.x-.4)<.2&&Math.abs(p.y-.57)<.14)
+      zone=p.x<.4?'left':'right'
+    if(zone==='hair'&&!reduced)carryTimer=setTimeout(()=>{
+      if(drag&&!moved&&!scanning.value){moved=true;pet.carry(0,1.2)}
+    },310)
   }
   function move(e:PointerEvent) {
-    if (recovery || panel.value || !frame.value) return
+    if (!powered.value || recovery || panel.value || !frame.value) return
     wake()
     const p = point(e)
     if (touches.has(e.pointerId)) touches.set(e.pointerId,p)
     if (scanning.value) { focusLens(p); return }
-    if (!e.isPrimary || scatter || fingers.value) return
+    if (!e.isPrimary || fingers.value) return
     if (drag) {
       const distance = e.clientX-drag.x
+      if(lifted.value){
+        pet.carry(distance/frame.value.clientWidth*32,1.2+(drag.y-e.clientY)/frame.value.clientHeight*27.2)
+        return
+      }
       if (Math.hypot(distance,e.clientY-drag.y)>5) {
-        moved=true; clearTimeout(hold)
+        moved=true; clearTimeout(carryTimer)
       }
       if (moved) {
+        if(zone==='hair' && previousFinger && !reduced && !debug.value && e.pointerType==='touch'){
+          const dir=Math.sign(p.x-previousFinger.x)
+          if(fingerDir && dir && fingerDir!==dir)pet.react('squint',1250,'heart')
+          if(dir)fingerDir=dir
+          previousFinger=p
+        }
         turn = target = drag.yaw-distance/frame.value.clientWidth*Math.PI*2
         if (Math.abs(target-yaw)>.75) react('dizzy',1300)
       }
     } else if (e.pointerType==='mouse' && !reduced && !debug.value) {
+      if(!expanded.value && !rear.value){
+        const now=performance.now()
+        if(gpu && now-lastHit>55){zone=gpu.zone(p.x,p.y);lastHit=now}
+        pet.strokeHair(p,cursor,zone,now)
+      }
       cursor=p
       target=turn+(.5-p.x)*.65
       elevation=.36+(.5-p.y)*.42
@@ -215,9 +269,12 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     touches.delete(e.pointerId)
     fingers.value=touches.size>1
     if (drag?.id!==e.pointerId) return
-    clearTimeout(hold)
-    drag=undefined; scatter=false
+    clearTimeout(carryTimer)
+    pet.release()
+    const tapped=zone
+    drag=undefined
     leave()
+    if(!moved && e.type==='pointerup' && !debug.value && !scanning.value && !reduced && pet.poke(tapped,e.timeStamp))moved=true
   }
   function nudge(by:number) {
     if (recovery || panel.value) return
@@ -225,7 +282,7 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     turn = by ? turn + by : start + Math.round((yaw-start)/(Math.PI*2))*Math.PI*2
     leave()
   }
-  function toggle(e:MouseEvent) {
+  function interact(e:MouseEvent) {
     if (recovery || panel.value) return
     if ((e.detail && moved) || scanning.value) return
     if (debug.value && gpu) {
@@ -237,17 +294,21 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     if (rear.value) { service(true); return }
     taps = e.timeStamp-lastTap < 600 ? taps+1 : 1
     lastTap=e.timeStamp
-    if (taps>=3) react('flat',1800)
+    if(!reduced)pet.react(taps>=3?'flat':'happy',1150)
+  }
+  function toggleLayers(){
     expanded.value=!expanded.value
+    if(!reduced)pet.react(expanded.value?'hurt':'happy',1150)
   }
   function cancel() {
-    clearTimeout(hold)
+    pet.clear()
+    clearTimeout(carryTimer)
     touches.clear()
-    drag=undefined; fingers.value=false; scatter=false; shift.value=false
+    drag=undefined; fingers.value=false; shift.value=false
     leave()
   }
   function inspect() {
-    if (!gpu) return
+    if (!powered.value || !gpu) return
     cancel()
     pinned.value=false
     debug.value=!debug.value
@@ -256,7 +317,7 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     request()
   }
   function key(e:KeyboardEvent) {
-    if(recovery || document.querySelector('dialog[open]'))return
+    if(!powered.value || recovery || document.querySelector('dialog[open]'))return
     if(panel.value){ if(e.key==='Escape')service(false); return }
     if (e.type==='keyup' && e.key==='Shift') { shift.value=false; return }
     if (e.repeat || (e.target as HTMLElement)?.matches?.('input,textarea,select,[contenteditable]')) return
@@ -302,17 +363,33 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
       request()
     } catch { fallback() }
   }
-  function visibility() {
-    cancel()
-    if (!document.hidden) { wake(); react('awake',1050); request() }
+  function back(){
+    if(powered.value && !document.hidden && visible && !recovery && !reduced && !document.querySelector('dialog[open]')){
+      wake();pet.react('happy',1500,'wave')
+    }
   }
+  function touchMove(event:TouchEvent){
+    if(lifted.value && event.cancelable)event.preventDefault()
+  }
+  function visibility() {
+    if(!powered.value)return
+    cancel()
+    if (!document.hidden) { wake(); pet.react('happy',1250,'wave'); request() }
+  }
+  watch(cue,({name})=>{
+    if(!powered.value||!visible||reduced||recovery)return
+    wake()
+    if(name==='thinking')pet.react('think',1500)
+    if(name==='mail')pet.react('happy',1400,'wave')
+    request()
+  })
   watch(pixel,setup)
   watch(broken,request)
   watch(boot,request)
   watch(expanded,request)
   watch(scanning,on => {
     if (on) {
-      clearTimeout(hold); scatter=false
+      clearTimeout(carryTimer);pet.release()
       if (drag) moved=true
       if (cursor) focusLens(cursor)
       else if (!fingers.value) lens.value={x:.5,y:.5}
@@ -331,23 +408,31 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     reduced=media.matches
     media.addEventListener('change',sync)
     lastInput=performance.now()
-    if (!reduced && !recovery) { yaw=.93; spread=.9 }
+    if(!powered.value) lastFace='off'
+    if (powered.value && !reduced && !recovery) { yaw=.93; spread=.9 }
     setup()
     let attempted=false
     observer=new IntersectionObserver(([entry]) => {
       visible=!!entry?.isIntersecting
       if (!visible) { cancel(); frames=0; sample=0; return }
       sample=performance.now()
-      if (!attempted) { attempted=true; void upgrade() }
+      if (!attempted) {
+        attempted=true
+        if(powered.value&&!recovery)pet.arrive()
+        void upgrade()
+      }
       request()
     })
     observer.observe(frame.value!)
+    frame.value!.addEventListener('touchmove',touchMove,{passive:false})
     idleTimer=setInterval(() => {
-      if (!visible || document.hidden) return
+      if (!powered.value || !visible || document.hidden) return
       const now=performance.now()
-      if (lastFace!==expression(now) || (now-lastInput>16500 && now-lastInput<21100) || (broken()&&!reduced) || dizzy.value) request()
-    },250)
+      if ((!reduced && (pet.due(now,now-lastInput) || broken() || dizzy.value)) ||
+          (now-lastInput<11000 && gesture.value==='rest' && lastFace!==expression(now))) request()
+    },180)
     window.addEventListener('blur',cancel)
+    window.addEventListener('focus',back)
     window.addEventListener('keydown',key)
     window.addEventListener('keyup',key)
     window.addEventListener('click',wordmark)
@@ -363,14 +448,16 @@ export function usePortrait(pixel: () => boolean, broken:()=>boolean, recovery:b
     window.removeEventListener('online',network)
     cancelAnimationFrame(animation)
     observer.disconnect()
+    frame.value?.removeEventListener('touchmove',touchMove)
     media.removeEventListener('change',sync)
     window.removeEventListener('blur',cancel)
+    window.removeEventListener('focus',back)
     window.removeEventListener('keydown',key)
     window.removeEventListener('keyup',key)
     window.removeEventListener('click',wordmark)
     document.removeEventListener('visibilitychange',visibility)
     gpu?.dispose()
   })
-  return { rear,panel,boot,dizzy,curious,offline,dark,service,reboot,frame,canvas,gpuCanvas,ready,enhanced,expanded,debug,pinned,scanning,lens,metrics,info,
-    inspect,down,move,up,leave,toggle,nudge,fallback }
+  return { powered,setPower,gesture,effect,face,lifted,rear,panel,boot,dizzy,curious,offline,dark,service,reboot,frame,canvas,gpuCanvas,ready,enhanced,expanded,debug,pinned,scanning,lens,metrics,info,
+    inspect,down,move,up,leave,interact,toggleLayers,nudge,fallback }
 }

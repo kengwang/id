@@ -8,7 +8,7 @@ onBeforeUnmount(()=>dialog.value?.close())
 <template>
   <dialog ref="dialog" class="studio" :aria-label="title" @click.self="dialog?.close()" @close="$emit('close')">
     <div class="studio-body">
-      <header><h2>{{title}}</h2><button class="icon-button" aria-label="关闭" @click="dialog?.close()"><AppIcon name="close"/></button></header>
+      <header><h2><slot name="icon"/>{{title}}</h2><button class="icon-button" aria-label="关闭" @click="dialog?.close()"><AppIcon name="close"/></button></header>
       <slot/>
     </div>
   </dialog>

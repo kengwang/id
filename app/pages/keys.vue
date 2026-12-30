@@ -29,7 +29,7 @@ function command(path: string) { return 'curl -fsSL ' + config.public.siteUrl.re
 
 <template>
   <div class="directory-page shell">
-    <header class="page-heading"><NuxtLink to="/" class="back-link"><AppIcon name="left" :size="16" />首页</NuxtLink><h1>公钥</h1></header>
+    <header class="page-heading"><NuxtLink to="/" class="back-link"><AppIcon name="left" :size="16" />首页</NuxtLink><h1>公钥 <PetReaction :skin="filtered.length?'chip':'confused'"/></h1></header>
     <div class="directory-toolbar">
       <div class="filter-tabs" role="group" aria-label="按公钥类型筛选"><button :class="{ selected: type === 'all' }" :aria-pressed="type === 'all'" @click="type = 'all'">全部公钥 <span>{{ records.length }}</span></button><button v-for="item in types" :key="item" :class="{ selected: type === item }" :aria-pressed="type === item" @click="type = item">{{ typeNames[item] }}</button></div>
       <label class="search-field"><AppIcon name="search" :size="19" /><span class="sr-only">搜索公钥名称、指纹或邮箱</span><input v-model="query" type="search" placeholder="搜索名称、指纹或邮箱"></label>

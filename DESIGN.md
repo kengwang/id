@@ -203,7 +203,7 @@ Once the main portrait clears the sticky header, a small canvas portrait docks n
 
 The rear KW plate opens a clock, a scannable site URL and a maintenance port. The reset sequence affects only the model. Keep the same avatar on the repairable 404 page. Pair calendar and city views without adding another top-level route. Each key chip uses its fingerprint for the traces, pins and engraving. Keep the full selectable fingerprint and primary actions outside the flip interaction.
 
-Keep the original pixel image visible until the canvas is ready. Drag horizontally or use the left and right arrows to rotate. Home restores the angle. Activating the portrait or the layer button separates or reassembles the parts. Long press scatters the blocks. Shift, two fingers or the scan button reveal the circuit. F2 or a triple click on the KW mark exposes live inspection. Preserve vertical touch scrolling when the lens is off. Keep the basic Canvas 2D renderer available without WebGL 2. Reduced motion removes the entrance and pointer tilt and applies requested changes immediately.
+Keep the original pixel image visible until the canvas is ready. Drag horizontally or use the left and right arrows to rotate. Home restores the angle. Only the layer button separates or reassembles the parts. Taps on the portrait trigger reactions. Hold the hair to lift the intact head. Shift, two fingers or the scan button reveal the circuit. F2 or a triple click on the KW mark exposes live inspection. Preserve vertical touch scrolling when the lens is off. Keep the basic Canvas 2D renderer available without WebGL 2. Reduced motion removes the entrance and pointer tilt and applies requested changes immediately.
 
 ### Projects and friends
 

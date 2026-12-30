@@ -9,6 +9,15 @@ const current = computed(() => month.value || months.value.at(-1) || '')
 const calendar = computed(() => monthGrid(current.value))
 const selected = ref('')
 const city = ref(false)
+const pet=usePetEvent()
+watch(city,on=>pet.show(on?'city':'plain'))
+watch(loading,on=>{
+  if(on)pet.show('loading',6500)
+  else if(pet.cue.value.name==='loading')pet.show('plain')
+})
+watch(()=>data.value.activities[0]?.id,(id,previous)=>{
+  if(id && previous && id!==previous)pet.show('mail',3200)
+})
 const events = computed(() => {
   if (selected.value) return days.value.get(selected.value) ?? []
   if (month.value) return [...days.value].filter(([date]) => date.startsWith(month.value)).flatMap(([, items]) => items)

@@ -74,6 +74,7 @@ onBeforeUnmount(()=>{version++;source?.close();cancelAnimationFrame(raf)})
 </script>
 <template>
   <StudioDialog title="图片体素化" @close="$emit('close')">
+    <template #icon><PetReaction v-if="count" skin="engineer"/></template>
     <div class="stage" @dragover.prevent @drop.stop.prevent="read($event.dataTransfer?.files[0])">
       <canvas v-show="count" ref="canvas" width="1050" height="880" aria-label="图片体素模型" tabindex="0"
         @pointerdown="down" @pointermove="move" @lostpointercapture="drag=undefined"

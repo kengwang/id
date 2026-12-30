@@ -1,13 +1,18 @@
 import * as T from 'three'
 import { blocks, mesh, parts } from './voxel'
-import { lit, type FaceMode } from './visor'
+import type { FaceMode } from './visor'
+import type { Gesture } from '../../shared/mascot'
+import {hitZone} from '../../shared/mascot'
+import {drawFace,screenHeight,screenWidth} from './facePixels'
+import {robotHands} from './robotHands'
 import { bakeContacts, portraitMaterial } from './portraitMaterial'
 import { circuit } from './circuit'
 
 export interface Cursor { x:number; y:number; vx:number; vy:number }
 interface Pose {
+  action:Gesture; blink:number; lift:{x:number;y:number;angle:number}
   yaw:number; pitch:number; spread:number; dt:number; time:number; mode:FaceMode
-  fault:number; idle:number; light:number; pointer?:Cursor; scan?:Cursor; debug:boolean; reduced:boolean; scatter:boolean
+  fault:number; idle:number; light:number; pointer?:Cursor; scan?:Cursor; debug:boolean; reduced:boolean
 }
 
 export function createGL(canvas: HTMLCanvasElement) {
@@ -25,6 +30,18 @@ export function createGL(canvas: HTMLCanvasElement) {
   const pieces = mesh(layout)
   bakeContacts(geometry,pieces,layout)
   const material = portraitMaterial(false)
+  const screen=new Uint8Array(screenWidth*screenHeight*4)
+  const previous=new Uint8Array(screen.length)
+  let modeBefore:FaceMode|undefined, changedAt=0
+  const visor=new T.DataTexture(screen,screenWidth,screenHeight)
+  visor.colorSpace=T.SRGBColorSpace
+  material.uniforms.visor!.value=visor
+  const cells=new Float32Array(pieces.length*2).fill(-2)
+  pieces.forEach(({p:[x,y,z]},index)=>{
+    if(z===7&&Math.abs(x)<=5&&y>=-1&&y<=3)cells.set([x+5,y+1],index*2)
+  })
+  geometry.setAttribute('displayCell',new T.InstancedBufferAttribute(cells,2))
+  const hands=robotHands(scene,body)
   const shell = new T.InstancedMesh(geometry,material,pieces.length)
   shell.frustumCulled = false
   shell.instanceMatrix.setUsage(T.DynamicDrawUsage)
@@ -34,7 +51,7 @@ export function createGL(canvas: HTMLCanvasElement) {
     shell.setColorAt(i,base)
     return {
       pos:new T.Vector3(p[0],-p[1],p[2]), part:new T.Vector3(offset[0],-offset[1],offset[2]), base,
-      delta:new T.Vector3(), speed:new T.Vector3(), scatter:new T.Vector3(), twist:0,
+      delta:new T.Vector3(), speed:new T.Vector3(), twist:0,
       stiffness: 10 + Math.random()*5,
     }
   })
@@ -54,8 +71,6 @@ export function createGL(canvas: HTMLCanvasElement) {
   const tmp = new T.Object3D()
   const view = new T.Vector3(), local = new T.Vector3(), desired = new T.Vector3()
   const inverse = new T.Quaternion()
-  const led = new T.Color('#baffef')
-  let face:FaceMode|undefined, floating = false
   let selected = -1
 
   function resize(pixel:boolean) {
@@ -63,10 +78,17 @@ export function createGL(canvas: HTMLCanvasElement) {
     renderer.setSize(width,Math.round(width*.85),false)
   }
 
-  function select(x:number,y:number) {
+  function hit(x:number,y:number) {
     ray.setFromCamera(new T.Vector2(x*2-1,1-y*2),camera)
     shell.computeBoundingSphere()
-    selected = ray.intersectObject(shell,false)[0]?.instanceId ?? -1
+    return ray.intersectObject(shell,false)[0]?.instanceId ?? -1
+  }
+  function zone(x:number,y:number){
+    const piece=pieces[hit(x,y)]
+    return piece?hitZone(piece.part,piece.p[0],piece.p[1]):'shell'
+  }
+  function select(x:number,y:number) {
+    selected = hit(x,y)
     return details()
   }
 
@@ -78,21 +100,30 @@ export function createGL(canvas: HTMLCanvasElement) {
   }
 
   function draw(pose:Pose) {
-    const { yaw,pitch,spread,scatter,mode,dt,reduced,debug,scan,pointer,time } = pose
-    const scale = 32/(32 + spread*4.5)
-    body.rotation.set(pitch,-yaw,0)
+    const { yaw,pitch,spread,mode,dt,reduced,debug,scan,pointer,time,action,lift } = pose
+    const scale = 32/(32 + spread*4.5 + Math.abs(lift.x)*1.4)
+    const lookX=pointer ? (pointer.x-.4)*3.7:0
+    const lookY=pointer ? (pointer.y-.55)*3.5:0
+    if(modeBefore!==mode){
+      previous.set(screen)
+      changedAt=modeBefore&&!reduced?time:time-1
+      modeBefore=mode
+    }
+    drawFace(screen,mode,lookX,lookY,pose.blink,time)
+    // Scan the new expression across the visor over a few frames.
+    const scanningDisplay=!reduced && time-changedAt<.115
+    if(scanningDisplay){
+      const row=Math.floor((time-changedAt)/.115*screenHeight)
+      const from=Math.max(0,row)*screenWidth*4
+      screen.set(previous.subarray(from),from)
+    }
+    visor.needsUpdate=true
+    body.rotation.set(pitch,-yaw,lift.angle,'ZXY')
+    body.position.set(lift.x,lift.y,0)
     body.scale.setScalar(scale)
     inverse.copy(body.quaternion).invert()
-    if (scatter && !floating) {
-      for (const state of states) {
-        const {pos} = state
-        state.scatter.randomDirection().addScaledVector(pos,.14).normalize().multiplyScalar(4+8*Math.random()).sub(pos)
-        state.twist = Math.random()*2-1
-      }
-    }
-    floating = scatter
-    let active = false
-    const field = !reduced && !scan && !debug && !scatter && pointer
+    let active = scanningDisplay
+    const field = !reduced && !scan && !debug && action==='rest' && pointer
     const box = bounds.box.makeEmpty()
     for (let i=0; i<states.length; i++) {
       const state = states[i]!
@@ -108,13 +139,11 @@ export function createGL(canvas: HTMLCanvasElement) {
         desired.set(dx,(depth*Math.sin(pitch)-floor)/Math.cos(pitch)-pos.y,.5)
         desired.multiplyScalar(pose.fault)
       } else if (pose.idle && pos.x===9 && pos.y===0 && pos.z===1) {
-        desired.set(6,3+Math.sin(time*3),-1.8).multiplyScalar(pose.idle)
+        desired.set(10.15,2.9+Math.sin(time*3),4.5).sub(pos).multiplyScalar(pose.idle)
         state.twist=Math.sin(time*2)*.5
-      } else if (scatter) {
-        desired.copy(state.scatter).add(pos).sub(local)
-        desired.y += Math.sin(time*1.85 + i)*.55
-        desired.x += Math.cos(time*1.12 + i)*.48
-      } else if (field) {
+      } else if ((action==='heart'||action==='groom') && block.part===1 && pos.y>=5){
+        desired.y=.32*Math.sin(time*9+pos.x*.65+pos.z*.3)
+      } else if (field && block.part!==2) {
         view.copy(local).applyQuaternion(body.quaternion).multiplyScalar(scale)
         const dx = view.x - (field.x-.5)*32, dy = view.y - (.5-field.y)*27.2
         const distance = Math.hypot(dx,dy)
@@ -142,13 +171,18 @@ export function createGL(canvas: HTMLCanvasElement) {
       tmp.position.copy(local).add(delta)
       tmp.updateMatrix()
       shell.setMatrixAt(i,tmp.matrix)
-      if (face !== mode && block.p[2]===7) shell.setColorAt(i,lit(block.p,mode) ? led : state.base)
       if (debug) {
         box.expandByPoint(local)
         if (selected===i) normalLines.position.copy(local)
       }
     }
-    if (face !== mode) { shell.instanceColor!.needsUpdate=true; face=mode }
+    if(reduced||debug||scan||spread>.05)hands.hide()
+    else {
+      // A screen-space pointer is the sole input that needs converting.
+      view.set(((pointer?.x??.5)-.5)*32-lift.x,(.5-(pointer?.y??.5))*27.2-lift.y,0)
+        .divideScalar(scale).applyQuaternion(inverse)
+      if(hands.draw(action,dt,time,view.x,view.y))active=true
+    }
     shell.instanceMatrix.needsUpdate=true
     inspector.visible = debug
     if (debug) {
@@ -169,7 +203,7 @@ export function createGL(canvas: HTMLCanvasElement) {
         }
       }
     }
-    material.uniforms.apart!.value = Math.min(1,spread + Number(scatter))
+    material.uniforms.apart!.value = spread
     material.uniforms.lightLevel!.value=pose.light
     material.uniforms.debug!.value = debug
     material.uniforms.selected!.value = selected
@@ -192,7 +226,9 @@ export function createGL(canvas: HTMLCanvasElement) {
     bounds.dispose()
     axes.dispose()
     clearNormals()
+    visor.dispose()
+    hands.dispose()
     renderer.dispose()
   }
-  return { draw, resize, select, details, dispose }
+  return { draw, resize, select, zone, details, dispose }
 }
